@@ -1,6 +1,6 @@
 # Studio features
 
-The PRD sets out what Cuardach must do to replace Aero. The Studio features go further, toward what art and design students need from a tool like this: ways to present, credit, critique, evaluate and document work, and ideas that broaden what they think AR can be for. Each is a small, optional part of the manifest, so none of them complicates the core format or the MVP.
+The PRD sets out what Fís must do to replace Aero. The Studio features go further, toward what art and design students need from a tool like this: ways to present, credit, critique, evaluate and document work, and ideas that broaden what they think AR can be for. Each is a small, optional part of the manifest, so none of them complicates the core format or the MVP.
 
 ## For every discipline
 

@@ -1,10 +1,10 @@
 // swift-tools-version: 6.0
 //
-// Cuardach — open-source AR authoring and exploration for iPhone and iPad.
+// Fís — open-source AR authoring and exploration for iPhone and iPad.
 //
-// CuardachCore is Foundation-only and builds on macOS, iOS and Linux, so the
+// FisCore is Foundation-only and builds on macOS, iOS and Linux, so the
 // bundle format, behaviour engine and anchor resolver are tested anywhere.
-// CuardachAR and CuardachUI compile only where ARKit / RealityKit / SwiftUI
+// FisAR and FisUI compile only where ARKit / RealityKit / SwiftUI
 // exist; on other platforms their sources are compiled out with `#if`.
 // The iOS app target itself lives in App/ and is generated with XcodeGen.
 
@@ -12,30 +12,30 @@ import PackageDescription
 
 // The ARKit/SwiftUI layers use Swift 5 mode with complete concurrency
 // checking reported as warnings: ARKit's delegate-heavy API surface is not
-// fully Sendable-annotated. CuardachCore is strict Swift 6.
+// fully Sendable-annotated. FisCore is strict Swift 6.
 let appleUI: [SwiftSetting] = [
     .swiftLanguageMode(.v5),
     .enableUpcomingFeature("StrictConcurrency"),
 ]
 
 let package = Package(
-    name: "Cuardach",
+    name: "Fis",
     platforms: [
         .iOS("26.0"),
         .macOS("15.0"),
     ],
     products: [
-        .library(name: "CuardachCore", targets: ["CuardachCore"]),
-        .library(name: "CuardachAR", targets: ["CuardachAR"]),
-        .library(name: "CuardachUI", targets: ["CuardachUI"]),
-        .executable(name: "cuardach", targets: ["cuardach"]),
+        .library(name: "FisCore", targets: ["FisCore"]),
+        .library(name: "FisAR", targets: ["FisAR"]),
+        .library(name: "FisUI", targets: ["FisUI"]),
+        .executable(name: "fis", targets: ["fis"]),
     ],
     targets: [
-        .target(name: "CuardachCore"),
-        .target(name: "CuardachAR", dependencies: ["CuardachCore"], swiftSettings: appleUI),
-        .target(name: "CuardachUI", dependencies: ["CuardachCore", "CuardachAR"], swiftSettings: appleUI),
-        .executableTarget(name: "cuardach", dependencies: ["CuardachCore"]),
-        .testTarget(name: "CuardachCoreTests", dependencies: ["CuardachCore"]),
+        .target(name: "FisCore"),
+        .target(name: "FisAR", dependencies: ["FisCore"], swiftSettings: appleUI),
+        .target(name: "FisUI", dependencies: ["FisCore", "FisAR"], swiftSettings: appleUI),
+        .executableTarget(name: "fis", dependencies: ["FisCore"]),
+        .testTarget(name: "FisCoreTests", dependencies: ["FisCore"]),
     ],
     swiftLanguageModes: [.v6]
 )

@@ -4,14 +4,14 @@
 
 ## Summary
 
-Cuardach processes no personal data on any server, because it has no server. It has no accounts, analytics, advertising, crash-reporting SDKs or third-party trackers. Everything it stores stays on the device unless the user chooses to share a file. For troubleshooting, the app writes technical events to Apple's on-device system log; it never includes locations or file contents, marks file names private (except the app-generated names of world-map scans), and is not collected or sent anywhere.
+Fís processes no personal data on any server, because it has no server. It has no accounts, analytics, advertising, crash-reporting SDKs or third-party trackers. Everything it stores stays on the device unless the user chooses to share a file. For troubleshooting, the app writes technical events to Apple's on-device system log; it never includes locations or file contents, marks file names private (except the app-generated names of world-map scans), and is not collected or sent anywhere.
 
 ## What the app touches, and why
 
 | Data | Used for | Where it goes |
 | --- | --- | --- |
 | Camera | Showing AR content; scanning a space; detecting printed markers; scanning QR codes | Frames are processed live and discarded. Only what an author explicitly saves is kept: a scan of the space (world map), a marker image, or a documentation photo or video. |
-| Location (when in use) | Guiding players to content; letting authors pin content to a place | Used on the device. Coordinates are written only into anchors the author saves in their own file. Never logged or sent. |
+| Location (when in use) | Guiding players to content; letting authors pin content to a place | Used on the device. Authors are asked only when they first tap "Pin to this location"; players only when the experience they open uses places. Coordinates are written only into anchors the author saves in their own file. Never logged or sent. |
 | Motion | Showing "Look up while you walk" | Used on the device, not stored. |
 | Photos (add only) | Saving documentation photos and videos the user takes | The user's photo library. The app cannot read existing photos except ones the user picks to import. |
 | Imported media | Building experiences | Copied into the experience. Location metadata (EXIF GPS) is removed from imported photos and videos. |
@@ -31,7 +31,7 @@ An experience file contains only what its author put in it: their media, scans o
 
 ## Children
 
-Cuardach is a general creative tool rated 4+, intended for supervised classroom and family use. It is deliberately not listed in the App Store Kids Category, and its marketing copy should avoid "for kids" (App Store guideline 2.3.8). It meets the Kids Category's data rules anyway: no third-party analytics or advertising, no accounts, no chat, no external links in the player. A child's activity is not recorded beyond the local found/not-found list.
+Fís is a general creative tool rated 4+, intended for supervised classroom and family use. It is deliberately not listed in the App Store Kids Category, and its marketing copy should avoid "for kids" (App Store guideline 2.3.8). It meets the Kids Category's data rules anyway: no third-party analytics or advertising, no accounts, no chat, no external links in the player. A child's activity is not recorded beyond the local found/not-found list.
 
 ## Roles under GDPR
 

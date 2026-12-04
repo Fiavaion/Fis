@@ -1,12 +1,12 @@
 # XcodeGen spec for the iOS app. Generate the Xcode project on a Mac with:
 #
 #   brew install xcodegen
-#   cd App && xcodegen generate && open Cuardach.xcodeproj
+#   cd App && xcodegen generate && open Fis.xcodeproj
 #
 # The app target is deliberately thin: all logic lives in the Swift package
-# at the repository root (CuardachCore, CuardachAR, CuardachUI).
+# at the repository root (FisCore, FisAR, FisUI).
 
-name: Cuardach
+name: Fis
 options:
   bundleIdPrefix: ie.ncad
   deploymentTarget:
@@ -15,7 +15,7 @@ options:
   developmentLanguage: en
 
 packages:
-  Cuardach:
+  Fis:
     path: ..
   # The single third-party component allowed by the PRD (GLB/glTF import).
   GLTFKit2:
@@ -29,72 +29,77 @@ settings:
     SWIFT_VERSION: "6.0"
     SWIFT_STRICT_CONCURRENCY: complete
     LOCALIZATION_PREFERS_STRING_CATALOGS: YES
+    # PRD C9: set to an address (in a local xcconfig or on the xcodebuild command
+    # line) to show "Report this experience" in the library. Empty: no link.
+    FIS_REPORT_EMAIL: ""
     SWIFT_EMIT_LOC_STRINGS: YES
 
 targets:
-  Cuardach:
+  Fis:
     type: application
     platform: iOS
     sources:
-      - path: Cuardach
+      - path: Fis
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: ie.ncad.cuardach
-        INFOPLIST_FILE: Cuardach/Info.plist
+        PRODUCT_BUNDLE_IDENTIFIER: ie.ncad.fis
+        INFOPLIST_FILE: Fis/Info.plist
         TARGETED_DEVICE_FAMILY: "1,2"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         # Set your team here or in Xcode's Signing & Capabilities tab.
         DEVELOPMENT_TEAM: ""
         CODE_SIGN_STYLE: Automatic
     dependencies:
-      - package: Cuardach
-        product: CuardachCore
-      - package: Cuardach
-        product: CuardachAR
-      - package: Cuardach
-        product: CuardachUI
+      - package: Fis
+        product: FisCore
+      - package: Fis
+        product: FisAR
+      - package: Fis
+        product: FisUI
       - package: GLTFKit2
         product: GLTFKit2
 
-  CuardachUITests:
+  FisUITests:
     type: bundle.ui-testing
     platform: iOS
     sources:
-      - path: CuardachUITests
+      - path: FisUITests
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: ie.ncad.cuardach.uitests
+        PRODUCT_BUNDLE_IDENTIFIER: ie.ncad.fis.uitests
         GENERATE_INFOPLIST_FILE: YES
-        TEST_TARGET_NAME: Cuardach
+        TEST_TARGET_NAME: Fis
     dependencies:
-      - target: Cuardach
+      - target: Fis
 
-  CuardachAssetTests:
+  FisAssetTests:
     type: bundle.unit-test
     platform: iOS
     sources:
-      - path: CuardachAssetTests
+      - path: FisAssetTests
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: ie.ncad.cuardach.assettests
+        PRODUCT_BUNDLE_IDENTIFIER: ie.ncad.fis.assettests
         GENERATE_INFOPLIST_FILE: YES
         SWIFT_VERSION: "5.0"
         SWIFT_STRICT_CONCURRENCY: minimal
     dependencies:
-      - target: Cuardach
-      - package: Cuardach
-        product: CuardachCore
-      - package: Cuardach
-        product: CuardachAR
+      - target: Fis
+      - package: Fis
+        product: FisCore
+      - package: Fis
+        product: FisAR
+      - package: Fis
+        product: FisUI
       - package: GLTFKit2
         product: GLTFKit2
 
 schemes:
-  Cuardach:
+  Fis:
     build:
       targets:
-        Cuardach: all
+        Fis: all
     test:
       targets:
-        - CuardachUITests
-        - CuardachAssetTests
+        - FisUITests
+        - FisAssetTests

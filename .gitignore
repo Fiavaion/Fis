@@ -7,3 +7,7 @@ DerivedData/
 .DS_Store
 *.ipa
 *.dSYM.zip
+
+# Claude Code worktrees and scratch output
+.claude/
+.scratch/

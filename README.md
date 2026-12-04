@@ -1,6 +1,6 @@
-# AlikaR — Cuardach
+# AlikaR — Fís
 
-**Cuardach** (Irish, "search") is a free, open-source iPhone and iPad app for making and exploring augmented-reality work without writing code. Students place 3D models, video, images, sound and text in the real world, pin them to places, give them simple behaviours, and share the result as a single file that anyone with the app can open, offline, with no account and no server.
+**Fís** (Irish, "vision") is a free, open-source iPhone and iPad app for making and exploring augmented-reality work without writing code. Students place 3D models, video, images, sound and text in the real world, pin them to places, give them simple behaviours, and share the result as a single file that anyone with the app can open, offline, with no account and no server.
 
 It replaces Adobe Aero (discontinued December 2025) for NCAD's Fine Art Media, Product Design and Communication Design departments, and extends it with location anchoring, so an experience can be a hunt across a courtyard, a campus or a town. The product brief is in [AR Authoring Platform — PRD.md](AR%20Authoring%20Platform%20—%20PRD.md) and the background in [AR Authoring Platform — Research.md](AR%20Authoring%20Platform%20—%20Research.md).
 
@@ -8,17 +8,17 @@ It replaces Adobe Aero (discontinued December 2025) for NCAD's Fine Art Media, P
 
 | Part | What it is | Status |
 | --- | --- | --- |
-| `Sources/CuardachCore` | The whole non-UI app: manifest model, `.arhunt` bundle reader/writer, validator, behaviour engine, tiered anchor resolver, geo maths, asset inspection, Studio features | Builds on macOS, iOS and Linux; 70 unit tests |
-| `Sources/cuardach` | Command-line companion: validate, inspect, pack, unpack, catalogue, marker sheets, QR links | Builds and runs on macOS and Linux |
-| `Sources/CuardachAR` | ARKit/RealityKit layer: sessions, world maps, geo and image anchors, entity loading, behaviour runtime, markers, documentation capture | iOS only; written, needs its first device build |
-| `Sources/CuardachUI` | SwiftUI screens: library, author mode, player mode, panels, briefs | iOS only; written, needs its first device build |
-| `App/` | Thin iOS app target (XcodeGen), Info.plist, privacy manifest, English/Irish strings, icon | Generate with XcodeGen |
-| `Samples/` | `courtyard-hunt.arhunt`, a demo bundle using every feature, and the script that builds it | Validates clean |
+| `Sources/FisCore` | The whole non-UI app: manifest model, `.arhunt` bundle reader/writer, validator, behaviour engine, tiered anchor resolver, geo maths, asset inspection, Studio features | Builds on macOS, iOS and Linux; 71 unit tests |
+| `Sources/fis` | Command-line companion: validate, inspect, pack, unpack, catalogue, marker sheets, QR links | Builds and runs on macOS and Linux |
+| `Sources/FisAR` | ARKit/RealityKit layer: sessions, world maps, geo and image anchors, entity loading, import and GLB conversion, behaviour runtime, markers, documentation capture | iOS only; builds and runs on device; 26 app-hosted tests in the Simulator |
+| `Sources/FisUI` | SwiftUI screens: library, author mode, player mode, panels, briefs | iOS only; builds and runs on device; 6 UI tests |
+| `App/` | Thin iOS app target (XcodeGen), Info.plist, privacy manifest, English/Irish strings, icon, tests | Generate with XcodeGen |
+| `Samples/` | `courtyard-hunt.arhunt` and `studio-demo.arhunt`, demo bundles using every feature, and the scripts that build them | Validate clean |
 | `docs/` | Architecture, bundle format and JSON Schema, Studio features and teaching notes, studio briefs, data protection | |
 
 ## Beyond Aero: the Studio features
 
-On top of the PRD's MVP, Cuardach adds features aimed at how art and design students make, present, credit and critique work. All of them are optional manifest keys, so they never break the core format. See [docs/studio.md](docs/studio.md).
+On top of the PRD's MVP, Fís adds features aimed at how art and design students make, present, credit and critique work. All of them are optional manifest keys, so they never break the core format. See [docs/studio.md](docs/studio.md).
 
 - **Wall labels and statements**: title, maker, year, medium, dimensions, statement and a VoiceOver description for every work.
 - **Credits and licences**: creator, source and licence for every asset, with warnings for NC/ND/all-rights-reserved material.
@@ -37,23 +37,46 @@ On top of the PRD's MVP, Cuardach adds features aimed at how art and design stud
 
 ```sh
 swift build
-swift test                                  # 70 tests
-swift run cuardach validate Samples/courtyard-hunt.arhunt
-swift run cuardach inspect Samples/courtyard-hunt.arhunt
-swift run cuardach catalogue Samples/courtyard-hunt.arhunt -o catalogue.html
-swift run cuardach pack Samples/courtyard-hunt.arhunt -o courtyard.arhunt
+swift test                                  # 71 tests
+swift run fis validate Samples/courtyard-hunt.arhunt
+swift run fis inspect Samples/courtyard-hunt.arhunt
+swift run fis catalogue Samples/courtyard-hunt.arhunt -o catalogue.html
+swift run fis pack Samples/courtyard-hunt.arhunt -o courtyard.arhunt
 ```
 
-### iOS app (Mac with Xcode 27)
+### iOS app (Mac with Xcode 26.6 or later)
 
 ```sh
 brew install xcodegen
-cd App && xcodegen generate && open Cuardach.xcodeproj
+cd App && xcodegen generate && open Fis.xcodeproj
 ```
 
-Set your signing team, then run on an iPhone or iPad with an A12 chip or later. AR does not work in the Simulator. Open `Samples/courtyard-hunt.arhunt` on the device (AirDrop it, or use Files) to try player mode, then print its markers with `swift run cuardach marker Samples/courtyard-hunt.arhunt heron`.
+Set your signing team, then run on an iPhone or iPad with an A12 chip or later. AR does not work in the Simulator. Open `Samples/courtyard-hunt.arhunt` on the device (AirDrop it, or use Files) to try player mode, then print its markers with `swift run fis marker Samples/courtyard-hunt.arhunt heron`.
 
-The AR and UI layers were written without an iOS SDK to hand, so expect a short round of compile fixes on the first Xcode build. See "Known gaps" in [docs/architecture.md](docs/architecture.md).
+The Simulator runs the tests that need no camera: the UI tests, and the asset tests, which put real files through the app's importer and renderer.
+
+```sh
+cd App && xcodebuild -project Fis.xcodeproj -scheme Fis \
+  -destination 'platform=iOS Simulator,name=iPhone 17 Pro' test
+```
+
+The asset tests read sample media from `~/Desktop/Fis Demo` (set `FIS_TEST_MEDIA` to move it) and skip what they don't find, because that media is licensed for personal testing and is not in this repository.
+
+What is still unmeasured is listed under "Known gaps" in [docs/architecture.md](docs/architecture.md).
+
+### The college's build
+
+A build can show a "Report this experience" mail link in the library, for a college that distributes the app and takes responsibility for what it shares. It is off unless the build names an address:
+
+```sh
+xcodebuild ... FIS_REPORT_EMAIL=someone@example.org
+```
+
+The link appears only in the library's long-press menu for an opened experience, never in the player.
+
+## Who it is for
+
+Fís is a general creative tool, rated 4+, for students, lecturers and anyone opening their work. Children can play experiences, and the player is built for that (big targets, no reading-heavy screens, no accounts, no links out), but it is meant to be used with a teacher or parent alongside: in a classroom, on a class trip, or as a family. It is not a children's app and is not listed in the App Store Kids Category. Details are in [docs/data-protection.md](docs/data-protection.md).
 
 ## Principles (from the PRD)
 
@@ -64,4 +87,4 @@ The AR and UI layers were written without an iOS SDK to hand, so expect a short 
 
 ## Licence
 
-MIT (proposed in the PRD; see [LICENSE](LICENSE)). The app name and the bundle identifier `ie.ncad.arhunt` are still open decisions.
+MIT (proposed in the PRD; see [LICENSE](LICENSE)). The app is called Fís (bundle identifier `ie.ncad.fis`); it was called Cuardach until December 2026.

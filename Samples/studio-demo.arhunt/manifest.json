@@ -30,7 +30,7 @@
       "text": "The text is small at arm's length. Make it bigger?"
     }
   ],
-  "author": "Cuardach contributors",
+  "author": "Fís contributors",
   "completionMessage": "That is the whole Studio tour: model, video, image, sound and text.",
   "cover": "thumbnail.png",
   "created": "2026-10-15T09:00:00Z",
@@ -100,7 +100,7 @@
       "kind": "model",
       "label": {
         "altText": "A plastic water bottle about 26 centimetres tall, yellow with a red cap and a grey base, printed with a small red triangle.",
-        "artist": "Microsoft (model), Cuardach (colourways)",
+        "artist": "Microsoft (model), Fís (colourways)",
         "dimensions": "109 × 260 × 109 mm",
         "medium": "Product study at 1:1, USDZ",
         "statement": "Tap the bottle to compare colourways and finishes in place. It is locked at its real size, so what you see on the table is what you would hold.",
@@ -197,7 +197,7 @@
         }
       ],
       "credit": {
-        "creator": "Cuardach contributors",
+        "creator": "Fís contributors",
         "licence": "CC0-1.0",
         "source": "Generated for this demo"
       },
@@ -292,7 +292,7 @@
         }
       ],
       "credit": {
-        "creator": "Cuardach contributors",
+        "creator": "Fís contributors",
         "licence": "CC0-1.0",
         "source": "Generated for this demo"
       },
@@ -395,7 +395,7 @@
         }
       ],
       "credit": {
-        "creator": "Cuardach contributors",
+        "creator": "Fís contributors",
         "licence": "CC0-1.0",
         "source": "Generated for this demo"
       },
@@ -485,7 +485,7 @@
         }
       ],
       "credit": {
-        "creator": "Cuardach contributors",
+        "creator": "Fís contributors",
         "licence": "CC0-1.0",
         "source": "Generated for this demo"
       },
@@ -569,7 +569,7 @@
         }
       ],
       "credit": {
-        "creator": "Cuardach contributors",
+        "creator": "Fís contributors",
         "licence": "CC0-1.0",
         "source": "Generated for this demo"
       },
@@ -898,12 +898,12 @@
   "id": "studio-demo",
   "label": {
     "altText": "A four-station demonstration of the app: a water bottle with three finishes, two videos, a poster with sound, and text that reacts to time.",
-    "artist": "Cuardach contributors",
+    "artist": "Fís contributors",
     "medium": "Augmented reality: 3D model, video, image, sound, text, printed markers",
     "statement": "Four printed markers, one for each kind of work. Put each flat on a table, point the camera at it, and see what appears. Nothing here needs GPS, a scan or a particular room.",
-    "title": "Cuardach Studio Demo",
+    "title": "Fís Studio Demo",
     "year": "2026"
   },
   "schemaVersion": 1,
-  "title": "Cuardach Studio Demo"
+  "title": "Fís Studio Demo"
 }

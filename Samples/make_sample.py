@@ -9,7 +9,7 @@ images) so the sample is small and licence-free. ARWorldMap anchors cannot be
 synthesised; scan anchors are added on device by re-saving the sample there.
 
     python3 Samples/make_sample.py
-    swift run cuardach validate Samples/courtyard-hunt.arhunt
+    swift run fis validate Samples/courtyard-hunt.arhunt
 """
 
 import json
@@ -34,7 +34,7 @@ def offset(lat, lon, east_m, north_m):
             lon + east_m / (r * math.cos(lat * math.pi / 180)) * 180 / math.pi)
 
 
-# --- Marker pattern: a port of CuardachCore.MarkerPattern --------------------
+# --- Marker pattern: a port of FisCore.MarkerPattern --------------------
 
 M64 = (1 << 64) - 1
 
@@ -231,13 +231,13 @@ def main():
         "schemaVersion": 1,
         "id": "sample-courtyard-hunt",
         "title": "Courtyard Hunt",
-        "author": "Cuardach sample",
+        "author": "Fís sample",
         "created": "2026-10-15T09:00:00Z",
         "cover": "thumbnail.png",
         "completionMessage": "You found everything. Thank you for looking closely.",
         "label": {
             "title": "Courtyard Hunt",
-            "artist": "Cuardach sample",
+            "artist": "Fís sample",
             "year": "2026",
             "medium": "Augmented reality: 3D models, sound, text, printed markers",
             "statement": "A short walk around one courtyard, built to show what the app can do.\n\n"
@@ -264,10 +264,10 @@ def main():
                         [{"type": "setState", "target": "key", "value": "visible"}],
                     ]},
                 ],
-                "label": {"title": "Blue Heron", "artist": "Cuardach sample", "year": "2026",
+                "label": {"title": "Blue Heron", "artist": "Fís sample", "year": "2026",
                           "medium": "3D model (placeholder geometry)",
                           "altText": "A tall, narrow blue block standing in for a heron, about knee height."},
-                "credit": {"creator": "Cuardach contributors", "source": "Own work", "licence": "CC0-1.0"},
+                "credit": {"creator": "Fís contributors", "source": "Own work", "licence": "CC0-1.0"},
             },
             {
                 "id": "key", "name": "Hidden Key", "kind": "model", "asset": "assets/key.usdz",
@@ -282,7 +282,7 @@ def main():
                     ]},
                 ],
                 "label": {"altText": "A small gold bar, revealed after the heron is found."},
-                "credit": {"creator": "Cuardach contributors", "source": "Own work", "licence": "CC0-1.0"},
+                "credit": {"creator": "Fís contributors", "source": "Own work", "licence": "CC0-1.0"},
             },
             {
                 "id": "lamp", "name": "Lamp", "kind": "model", "asset": "assets/lamp-brass.usdz",
@@ -302,7 +302,7 @@ def main():
                 "label": {"title": "Lamp, three finishes", "medium": "Product study at 1:1", "dimensions": "300 × 1200 × 300 mm",
                           "statement": "Tap to compare finishes in place. Look for eight seconds and it settles on the one the designer chose.",
                           "altText": "A floor lamp, 1.2 metres tall, as a simple column."},
-                "credit": {"creator": "Cuardach contributors", "source": "Own work", "licence": "CC0-1.0"},
+                "credit": {"creator": "Fís contributors", "source": "Own work", "licence": "CC0-1.0"},
             },
             {
                 "id": "bell", "name": "Bell", "kind": "audio", "asset": "assets/bell.wav",
@@ -314,7 +314,7 @@ def main():
                      "actions": [[{"type": "playAudio"}], [{"type": "delay", "seconds": 4}]]},
                 ],
                 "label": {"title": "Bell", "medium": "Sound"},
-                "credit": {"creator": "Cuardach contributors", "source": "Synthesised", "licence": "CC0-1.0"},
+                "credit": {"creator": "Fís contributors", "source": "Synthesised", "licence": "CC0-1.0"},
             },
             {
                 "id": "fragment", "name": "Map Fragment", "kind": "image", "asset": "assets/map-fragment.png",
@@ -325,7 +325,7 @@ def main():
                     {"id": "fragment-tap", "trigger": "tap", "actions": [[{"type": "setState", "value": "found"}]]},
                 ],
                 "label": {"altText": "A chequered orange and cream square, like a torn piece of a map."},
-                "credit": {"creator": "Cuardach contributors", "source": "Own work", "licence": "CC0-1.0"},
+                "credit": {"creator": "Fís contributors", "source": "Own work", "licence": "CC0-1.0"},
             },
             {
                 "id": "night-text", "name": "After Dark", "kind": "text",

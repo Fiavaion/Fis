@@ -5,7 +5,7 @@ An experience is a single file the author owns. It opens offline, needs no serve
 ## Container
 
 - A ZIP archive with the extension `.arhunt`, UTI `ie.ncad.arhunt`, MIME type `application/vnd.ncad.arhunt+zip`.
-- Entries may be stored or deflated. Cuardach writes stored entries (the contents are already compressed) with `manifest.json` first.
+- Entries may be stored or deflated. Fís writes stored entries (the contents are already compressed) with `manifest.json` first.
 - Paths use `/`, are relative, and never contain `..`. Readers must reject anything else.
 - A single top-level wrapper folder is accepted on read (`My Hunt/manifest.json`), so a folder zipped by Finder still opens. `__MACOSX/` and `.DS_Store` are ignored.
 - No ZIP64: a bundle must stay under 4 GB. In practice, aim for under 50 MB.
@@ -43,7 +43,7 @@ An **anchor** has an `id`, a `tier` and a `priority` (lower resolves first; ties
 | `object` | `referenceObjectFile`, `transform` | Object-precise (iOS 27, later) |
 | `gps` | `lat`, `long`, `radiusM`, `allowPlaneFallback` | Approximate: guidance, or placed on the nearest surface |
 
-A world-map anchor is also stored inside its map as an `ARAnchor` named `cuardach:<anchor id>`, which ARKit restores on relocalisation; `anchorTransform` is the same pose for tools that cannot read world maps.
+A world-map anchor is also stored inside its map as an `ARAnchor` named `fis:<anchor id>` (`cuardach:<anchor id>` in scans saved before the app was renamed; both are read), which ARKit restores on relocalisation; `anchorTransform` is the same pose for tools that cannot read world maps.
 
 A **behaviour** is a `trigger`, a `retrigger` mode and `actions`: an array of steps, each an array of actions that run together. Each step starts when the previous one has finished.
 
@@ -79,7 +79,7 @@ Every action takes an optional `target` element id, defaulting to the behaviour'
 All optional; see [studio.md](studio.md).
 
 - Experience: `label` (statement), `annotations` (crit notes), `completionMessage`, `cover`.
-- Element: `label`, `credit`, `variants`, `designSize`, `text`, `faceViewer`, `playback`.
+- Element: `label`, `credit`, `variants`, `designSize`, `text`, `faceViewer`, `playback`. `playback.autoplay` starts the element's own animation clip, video or sound when it appears; without it, media starts only from behaviours.
 
 ## Compatibility rules
 
@@ -91,8 +91,8 @@ All optional; see [studio.md](studio.md).
 ## Tools
 
 ```sh
-swift run cuardach validate my-hunt.arhunt      # errors, warnings, good-practice notes
-swift run cuardach inspect my-hunt.arhunt       # elements, anchors, behaviours in plain English, sizes
-swift run cuardach pack My-Hunt.arhunt/ -o my-hunt.arhunt
-swift run cuardach marker my-hunt.arhunt heron  # A4 SVG at the marker's true printed width
+swift run fis validate my-hunt.arhunt      # errors, warnings, good-practice notes
+swift run fis inspect my-hunt.arhunt       # elements, anchors, behaviours in plain English, sizes
+swift run fis pack My-Hunt.arhunt/ -o my-hunt.arhunt
+swift run fis marker my-hunt.arhunt heron  # A4 SVG at the marker's true printed width
 ```

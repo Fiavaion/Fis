@@ -25,7 +25,7 @@
       "text": "Unlocking the key from the heron is a nice surprise."
     }
   ],
-  "author": "Cuardach sample",
+  "author": "Fís sample",
   "completionMessage": "You found everything. Thank you for looking closely.",
   "cover": "thumbnail.png",
   "created": "2026-10-15T09:00:00Z",
@@ -125,7 +125,7 @@
         }
       ],
       "credit": {
-        "creator": "Cuardach contributors",
+        "creator": "Fís contributors",
         "licence": "CC0-1.0",
         "source": "Own work"
       },
@@ -133,7 +133,7 @@
       "kind": "model",
       "label": {
         "altText": "A tall, narrow blue block standing in for a heron, about knee height.",
-        "artist": "Cuardach sample",
+        "artist": "Fís sample",
         "medium": "3D model (placeholder geometry)",
         "title": "Blue Heron",
         "year": "2026"
@@ -226,7 +226,7 @@
         }
       ],
       "credit": {
-        "creator": "Cuardach contributors",
+        "creator": "Fís contributors",
         "licence": "CC0-1.0",
         "source": "Own work"
       },
@@ -330,7 +330,7 @@
         }
       ],
       "credit": {
-        "creator": "Cuardach contributors",
+        "creator": "Fís contributors",
         "licence": "CC0-1.0",
         "source": "Own work"
       },
@@ -424,7 +424,7 @@
         }
       ],
       "credit": {
-        "creator": "Cuardach contributors",
+        "creator": "Fís contributors",
         "licence": "CC0-1.0",
         "source": "Synthesised"
       },
@@ -513,7 +513,7 @@
         }
       ],
       "credit": {
-        "creator": "Cuardach contributors",
+        "creator": "Fís contributors",
         "licence": "CC0-1.0",
         "source": "Own work"
       },
@@ -631,7 +631,7 @@
   "id": "sample-courtyard-hunt",
   "label": {
     "altText": "A courtyard walk with five pieces: a heron, a lamp, a bell, a map fragment and a hidden key.",
-    "artist": "Cuardach sample",
+    "artist": "Fís sample",
     "medium": "Augmented reality: 3D models, sound, text, printed markers",
     "statement": "A short walk around one courtyard, built to show what the app can do.\n\nFind the heron to unlock the key. Stand with the lamp long enough and it changes. After dark, a line of text appears that daytime visitors never see.",
     "title": "Courtyard Hunt",

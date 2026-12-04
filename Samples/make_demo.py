@@ -22,7 +22,7 @@ CC0 and safe to redistribute. Needs macOS (sips) and ffmpeg with libx264,
 libfreetype and hevc_videotoolbox; the standard library otherwise.
 
     python3 -I Samples/make_demo.py
-    swift run cuardach validate Samples/studio-demo.arhunt
+    swift run fis validate Samples/studio-demo.arhunt
 """
 
 import hashlib
@@ -50,7 +50,7 @@ BOTTLE_URL = ("https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets
 BOTTLE_SHA256 = "b337e526fd6a162013c2984aeec163f5fbb4f717252724dfc3f3458bd51df94b"
 
 CC0 = "CC0-1.0"
-OWN = {"creator": "Cuardach contributors", "source": "Generated for this demo", "licence": CC0}
+OWN = {"creator": "Fís contributors", "source": "Generated for this demo", "licence": CC0}
 
 
 # --- Downloads (untrusted data: fetched, hashed, parsed, never executed) -----
@@ -313,7 +313,7 @@ def make_media(assets_dir, out_dir):
 
     # Cover: the title on the same palette.
     ffmpeg("-f", "lavfi", "-i", "gradients=s=1200x800:d=1:r=1:c0=0x1B1B3A:c1=0x2E86AB:c2=0xF3A712:nb_colors=3:type=linear",
-           "-vf", ",".join([drawtext("Cuardach Studio Demo", 92, "(w-text_w)/2", "h*0.38"),
+           "-vf", ",".join([drawtext("Fís Studio Demo", 92, "(w-text_w)/2", "h*0.38"),
                             drawtext("Four markers. Every media type.", 44, "(w-text_w)/2", "h*0.38+130")]),
            "-frames:v", "1", os.path.join(out_dir, "thumbnail.png"))
 
@@ -369,7 +369,7 @@ def build_manifest():
                 ]},
             ],
             "label": {
-                "title": "Water bottle, three finishes", "artist": "Microsoft (model), Cuardach (colourways)", "year": "2017 / 2026",
+                "title": "Water bottle, three finishes", "artist": "Microsoft (model), Fís (colourways)", "year": "2017 / 2026",
                 "medium": "Product study at 1:1, USDZ", "dimensions": "109 × 260 × 109 mm",
                 "statement": "Tap the bottle to compare colourways and finishes in place. It is locked at its real size, so what you see on the table is what you would hold.",
                 "altText": "A plastic water bottle about 26 centimetres tall, yellow with a red cap and a grey base, printed with a small red triangle.",
@@ -475,14 +475,14 @@ def build_manifest():
     return {
         "schemaVersion": 1,
         "id": "studio-demo",
-        "title": "Cuardach Studio Demo",
-        "author": "Cuardach contributors",
+        "title": "Fís Studio Demo",
+        "author": "Fís contributors",
         "created": "2026-10-15T09:00:00Z",
         "cover": "thumbnail.png",
         "completionMessage": "That is the whole Studio tour: model, video, image, sound and text.",
         "label": {
-            "title": "Cuardach Studio Demo",
-            "artist": "Cuardach contributors",
+            "title": "Fís Studio Demo",
+            "artist": "Fís contributors",
             "year": "2026",
             "medium": "Augmented reality: 3D model, video, image, sound, text, printed markers",
             "statement": "Four printed markers, one for each kind of work. Put each flat on a table, point the camera at it, "
@@ -511,8 +511,8 @@ def main():
         os.makedirs(os.path.join(OUT, sub))
     assets = os.path.join(OUT, "assets")
 
-    with tempfile.TemporaryDirectory(prefix="cuardach-demo-dl-") as dl, \
-            tempfile.TemporaryDirectory(prefix="cuardach-demo-tex-") as tex:
+    with tempfile.TemporaryDirectory(prefix="fis-demo-dl-") as dl, \
+            tempfile.TemporaryDirectory(prefix="fis-demo-tex-") as tex:
         glb = download(BOTTLE_URL, BOTTLE_SHA256, dl)
         build_bottles(glb, assets, tex)
     make_media(assets, OUT)

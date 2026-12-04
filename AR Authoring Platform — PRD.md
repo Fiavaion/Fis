@@ -6,7 +6,7 @@ Oct 15, 2026 · @Mark Jones
 
 A free, open-source iPhone and iPad app that lets a non-programmer place 3D models, video, images and audio into the real world, anchor them to physical places (including GPS positions outdoors), give them simple triggered behaviours, and share the result as a file that anyone with the app can open and explore. It replaces the discontinued Adobe Aero for NCAD's Fine Art Media, Product Design and Communication Design departments, and extends it with location anchoring so that an experience can be a scavenger hunt across a campus, park or town.
 
-Working name: **Cuardach** (Irish, "search"). Companion research: [AR Authoring Platform — Research](https://claude.ai/code/artifact/4ae0077e-ba9d-48f3-b859-e30e0e43f654).
+Name: **Fís** (Irish, "vision"). Companion research: [AR Authoring Platform — Research](https://claude.ai/code/artifact/4ae0077e-ba9d-48f3-b859-e30e0e43f654).
 
 The problem: Aero's shutdown on 3 December 2025 broke every published student experience in a day and left no free mobile-first replacement. Students now either pay for web-AR subscriptions or learn Unity. The college wants a tool it owns, that keeps authored work as files the author controls, and that works on the devices students already carry.
 
@@ -137,7 +137,7 @@ The bundle is the product; every sharing route delivers the same file. Assumptio
 | S1 | Export experience as a `.arhunt` zip (manifest, assets, maps, markers, thumbnail) via the share sheet: AirDrop, Files, Mail, Messages | MVP |
 | S2 | Bundle size shown before export, with a warning above 50 MB and an option to downscale textures | MVP |
 | S3 | Generate a QR code for any HTTPS URL the author pastes (NAS, GitHub release, iCloud link); the app downloads and opens the bundle when scanned | MVP |
-| S4 | Register the `ie.ncad.arhunt` UTI and a `cuardach://open?url=` custom scheme so links open the app directly | MVP |
+| S4 | Register the `ie.ncad.arhunt` UTI and a `fis://open?url=` custom scheme so links open the app directly | MVP |
 | S5 | Export the printable marker sheet (PDF) for all image-anchored elements in one action | MVP |
 | S6 | Bundles are forward-compatible: unknown manifest keys are preserved, `schemaVersion` gates migrations | MVP |
 | S7 | Hosted catalogue: browse and open experiences from an NCAD-run endpoint or an iCloud shared folder | Later |
@@ -181,9 +181,9 @@ Both modes drive one observable Experience model; the core package owns the bund
 
 **Modules**
 
-- `CuardachCore` (SPM): `Experience`, `Element`, `Anchor`, `Behaviour` Codable types; `BundleWriter`/`BundleReader` (zip via Apple Archive or vendored minizip); `AssetImporter` (USDZ passthrough, GLB via GLTFKit2 → RealityKit entity → serialised to USDZ in the bundle where possible, else kept as GLB with a loader flag); `BehaviourEngine` (trigger evaluation, action scheduler on the RealityKit update loop); `AnchorResolver` (priority walk, timeouts, best-anchor switching).
-- `CuardachAR`: `ARSession` ownership, `RealityView` content, world map capture and relocalisation, geo availability checks, image anchor generation.
-- `CuardachUI`: SwiftUI screens for Author, Player and Library; gesture bindings via `ManipulationComponent`.
+- `FisCore` (SPM): `Experience`, `Element`, `Anchor`, `Behaviour` Codable types; `BundleWriter`/`BundleReader` (zip via Apple Archive or vendored minizip); `AssetImporter` (USDZ passthrough, GLB via GLTFKit2 → RealityKit entity → serialised to USDZ in the bundle where possible, else kept as GLB with a loader flag); `BehaviourEngine` (trigger evaluation, action scheduler on the RealityKit update loop); `AnchorResolver` (priority walk, timeouts, best-anchor switching).
+- `FisAR`: `ARSession` ownership, `RealityView` content, world map capture and relocalisation, geo availability checks, image anchor generation.
+- `FisUI`: SwiftUI screens for Author, Player and Library; gesture bindings via `ManipulationComponent`.
 - App target: document type registration, share sheet, QR scanning (`DataScannerViewController`), marker PDF export.
 
 **Storage**
@@ -267,7 +267,7 @@ The spike is the only milestone with research output rather than code: it answer
 - MVP distribution is file-based (bundle via AirDrop, Files, QR-to-URL); no hosted catalogue. Confirm.
 - Authoring happens on the iOS device; the Mac side only prepares assets (via AROR) and, later, edits bundles.
 - The app ships under Mark's company developer account, open source, with NCAD as first user rather than owner.
-- Working name Cuardach is a placeholder.
+- Name chosen 2026-12-04: Fís, replacing the working name Cuardach.
 
 **Risks**
 
@@ -276,7 +276,7 @@ The spike is the only milestone with research output rather than code: it answer
 | Geotracking unsupported at every site that matters | Tier 1 becomes marketing only | M0 spike confirms; product is designed around Tiers 2-3 regardless |
 | World maps decay over days or seasons | Hunts stop working a week later | Re-scan flow for authors; keep marker fallback mandatory for hunts aimed at children |
 | GLTFKit2 material bugs on student exports | Bad first impression at import | Preview + warnings at import; teach USDZ; Mac conversion documented |
-| RealityKit API churn between iOS 26 and 27 | Rework mid-build | Isolate framework calls in `CuardachAR`; pin to iOS 26 APIs for MVP |
+| RealityKit API churn between iOS 26 and 27 | Rework mid-build | Isolate framework calls in `FisAR`; pin to iOS 26 APIs for MVP |
 | App Review questions location use | Launch delay | Clear purpose strings, no data collection, demo video in review notes |
 | Scope drift into the game layer | MVP slips | Game layer has its own milestone after M5 and its own PRD section; `state` + `setState` are the only MVP hooks |
 | Bundle sizes outgrow sharing routes | Teachers can't distribute | Size budget surfaced in UI; QR-to-URL as the big-bundle path |

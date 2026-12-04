@@ -1,18 +1,18 @@
 # Architecture
 
-Cuardach follows the PRD's three-layer plan. Everything that can be tested without a camera lives in a Foundation-only package; the Apple-framework layers are thin and replaceable.
+Fís follows the PRD's three-layer plan. Everything that can be tested without a camera lives in a Foundation-only package; the Apple-framework layers are thin and replaceable.
 
 ```
-App (iOS target, XcodeGen)      CuardachApp.swift · Info.plist · privacy manifest · strings · icon
+App (iOS target, XcodeGen)      FisApp.swift · Info.plist · privacy manifest · strings · icon
         │
-CuardachUI (SwiftUI)            Library · Author mode · Player mode · panels · briefs
+FisUI (SwiftUI)            Library · Author mode · Player mode · panels · briefs
         │
-CuardachAR (ARKit, RealityKit)  ARSceneController · EntityFactory · SceneRuntime · WorldMapStore
+FisAR (ARKit, RealityKit)  ARSceneController · EntityFactory · SceneRuntime · WorldMapStore
         │                       ImportPipeline · MarkerRenderer · LocationService · WalkingMonitor
         │                       DocumentationCapture
-CuardachCore (Foundation only)  Model · Bundle (zip, validator) · BehaviourEngine · AnchorResolver
+FisCore (Foundation only)  Model · Bundle (zip, validator) · BehaviourEngine · AnchorResolver
                                 Geo · Assets (GLB inspector) · Player progress · DeepLink · Studio
-cuardach (CLI)                  uses CuardachCore only
+fis (CLI)                  uses FisCore only
 ```
 
 ## Key decisions
@@ -21,9 +21,9 @@ cuardach (CLI)                  uses CuardachCore only
 
 **One container entity per element.** `EntityFactory` wraps each element's content in a `ModelEntity` carrying collision, an `ElementTag`, opacity and an optional billboard. Gestures, hit tests and fades work the same for models, images, video, sound and text, and swapping a variant replaces only the child.
 
-**`ARView`, not `RealityView`.** Author and player modes need the `ARSession` directly, for world-map capture, initial world maps, geotracking, detection images and `getGeoLocation(forPoint:)`. All of this is contained in `CuardachAR`, so moving to `RealityView` later is a local change.
+**`ARView`, not `RealityView`.** Author and player modes need the `ARSession` directly, for world-map capture, initial world maps, geotracking, detection images and `getGeoLocation(forPoint:)`. All of this is contained in `FisAR`, so moving to `RealityView` later is a local change.
 
-**Geo and world-map sessions are exclusive.** ARKit runs either `ARGeoTrackingConfiguration` or `ARWorldTrackingConfiguration` with an initial world map, not both. `AnchorResolver.preferredMode(player:)` chooses geotracking when the nearest unresolved element has a usable geo anchor, and otherwise the world map closest to the player. Image markers work in both. Author mode's "Pin to location" saves, switches to a geo session, takes the pin, and returns to the saved map.
+**Geo and world-map sessions are exclusive.** ARKit runs either `ARGeoTrackingConfiguration` or `ARWorldTrackingConfiguration` with an initial world map, not both. `AnchorResolver.preferredMode(player:)` chooses geotracking when the nearest unresolved element has a usable geo anchor, and otherwise the world map closest to the player (with no position, the one most elements use). A map that has not matched after 30 seconds gives way to the next, so a player standing in a second scanned space is found without location. Once a map matches, the session stays on it: moving to another scanned space means reopening the experience there. Image markers work in both. Author mode's "Pin to location" saves, switches to a geo session, takes the pin, and returns to the saved map.
 
 **Transforms.** In memory, an element's `transform` is its container's transform relative to its anchor entity. On save, every placed element gets a world-map anchor at its current position and rotation, and `transform` is reduced to scale. Image anchors store the element's pose relative to the marker in the anchor's own `transform`, captured the first time the camera sees the printed marker with the element in place.
 
@@ -31,19 +31,23 @@ cuardach (CLI)                  uses CuardachCore only
 
 **Forward compatibility (PRD S6).** Every manifest type keeps unknown keys in `extra` and writes them back. Enumerations (`kind`, `tier`, `trigger`, `action.type`) are open: unknown values survive a round trip, the engine skips them, and the validator explains what will not play. A manifest with a newer `schemaVersion` opens read-only.
 
-**Concurrency.** CuardachCore is strict Swift 6. The ARKit/SwiftUI targets are `@MainActor`, compiled in Swift 5 mode with complete concurrency checking reported as warnings, because ARKit's delegate API is not fully `Sendable`-annotated. Switch them to `.v6` once the first device build is clean.
+**Animated GLB becomes USDZ at import.** GLTFKit2's RealityKit loader shows a GLB but creates no animation and no skinning. An animated GLB therefore goes through GLTFKit2's SceneKit scene and SceneKit's USDZ export (`App/Fis/GLBSupport.swift`), and the bundle stores the USDZ, which RealityKit animates natively and any USD tool can read. Three things make the export usable: joint properties a clip does not animate are pinned at their rest values (otherwise the exported skeleton reads them as zero and the model crumples); the export is measured and repeated retimed, because SceneKit writes keyframes on a slower timeline than the source; and since USD has one timeline, a file with several clips keeps one, chosen in the import review. Static GLBs stay GLB. If conversion fails the GLB is kept and the author is warned that it will not move.
+
+**Media plays from the element or from behaviours.** `playback.autoplay` starts an element's own clip, video or sound whenever it is showing; `SceneRuntime.syncPlayback` is the one place that decides, and it is safe to call after any edit. Newly imported video and animated models get the flag; bundles without it behave as before, so "tap to play" behaviours are not pre-empted. While editing, only animations play; video and sound wait for the player or "Preview as player".
+
+**Concurrency.** FisCore is strict Swift 6. The ARKit/SwiftUI targets are `@MainActor`, compiled in Swift 5 mode with complete concurrency checking reported as warnings, because ARKit's delegate API is not fully `Sendable`-annotated. Switch them to `.v6` once the first device build is clean.
 
 ## Diagnostics
 
-The AR and UI layers write to Apple's unified log (`Log` in `CuardachAR/Diagnostics.swift`), subsystem `ie.ncad.cuardach`, with categories `import`, `ar-session`, `anchors`, `behaviours`, `library` and `capture`. They record state changes and failures, not frames: import measurements and warnings, tracking state and reason, world mapping and geotracking state, relocalisation, markers detected, tracked and lost, the resolver's session choice and events, world-map loads and saves, entity build failures, routing of files sent to the app, and capture errors.
+The AR and UI layers write to Apple's unified log (`Log` in `FisAR/Diagnostics.swift`), subsystem `ie.ncad.fis`, with categories `import`, `ar-session`, `anchors`, `behaviours`, `library` and `capture`. They record state changes and failures, not frames: import measurements and warnings, tracking state and reason, world mapping and geotracking state, relocalisation, markers detected, tracked and lost, the resolver's session choice and events, world-map loads and saves, entity build failures, routing of files sent to the app, and capture errors.
 
-To read it, filter the Xcode console by `subsystem:ie.ncad.cuardach` while running from Xcode, or open Console.app with the iPhone connected and search for the subsystem (turn on Action > Include Info Messages; debug lines appear only with Include Debug Messages). After the fact, a sysdiagnose from the device holds the log archive.
+To read it, filter the Xcode console by `subsystem:ie.ncad.fis` while running from Xcode, or open Console.app with the iPhone connected and search for the subsystem (turn on Action > Include Info Messages; debug lines appear only with Include Debug Messages). After the fact, a sysdiagnose from the device holds the log archive.
 
 The log stays on the device; the app collects and sends nothing. Coordinates and file contents are never logged. Element and anchor ids and world-map file names are logged; file names and error texts that can contain them are marked `.private`, so they show in full only while the app runs attached to Xcode's debugger and appear as `<private>` elsewhere.
 
 ## Testing
 
-`swift test` runs 70 XCTest cases on macOS or Linux:
+`swift test` runs 71 XCTest cases on macOS or Linux:
 
 - **Model:** the PRD's example manifest decodes; unknown keys and enum values round-trip byte-stably; Euler/quaternion conversion; time windows.
 - **Bundles:** pack/unpack round trip; deflated, Finder-wrapped zips made by Python's `zipfile`; zip slip; size limits; corruption detection; CRC-32; manifest error messages; read-only newer schemas.
@@ -54,6 +58,11 @@ The log stays on the device; the app collects and sends nothing. Coordinates and
 
 The iOS layers can only be compiled with the iOS SDK. On Linux their sources are syntax-checked: inactive `#if` blocks are still parsed.
 
+`xcodebuild test` on an iOS Simulator runs two more suites, neither of which needs a camera:
+
+- **Asset tests (26, app-hosted):** real files through `ImportPipeline` and `EntityFactory`: every media type, EXIF stripping, downscaling, blocked formats, both sample bundles, animated GLB conversion (clip length within 6 % of the source, same triangles and bounds, choosing another clip), autoplay and its switches, image shrinking at export, the report link. They read personal test media from `~/Desktop/Fis Demo` and skip what is absent.
+- **UI tests (6):** library, creating, deleting with confirmation, remixing, the scene list with its spaces, the export panel.
+
 ## PRD traceability
 
 ✅ done · 🟡 partial · ⏳ later (per PRD) · ❌ not yet
@@ -61,31 +70,34 @@ The iOS layers can only be compiled with the iOS SDK. On Linux their sources are
 | ID | Status | Where / notes |
 | --- | --- | --- |
 | A1 | ✅ | Files and Photos pickers (`AuthorView`). USDZ, Reality, GLB/glTF, images, video and sound sent by AirDrop or "Open in…" (document types in `Info.plist`) ask which experience to add to, then run the same import review in author mode (`RootView.openMedia`). |
-| A2 | 🟡 | `GLBInspector` warnings, GLTFKit2 loader injected by the app, review sheet. No rendered 3D preview in the sheet yet; the model appears when placed. |
+| A2 | ✅ | `GLBInspector` warnings; review sheet with a rendered preview you can turn (`ImportPreview`), animation playing. Animated GLBs are converted to USDZ (see above). |
 | A3, A5 | ⏳ | Blocked at import with a "convert on a Mac" message. |
 | A4 | ✅ | Images, video (HEVC alpha via `VideoMaterial`), audio. Chroma key is ⏳. |
-| A6 | ✅ | Place at the crosshair; drag, rotate, pinch; drop onto surface; height via the inspector. |
+| A6 | 🟡 | Place at the crosshair rather than by tapping a surface; drag, rotate, pinch; height slider; "Drop onto surface" is a button, not a toggle. |
 | A7 | ✅ | Numeric position, rotation (yaw/pitch/roll), scale, face viewer. |
-| A8, A9 | ✅ | Clip, loop, speed; video loop and mute. Chroma ⏳. |
+| A8, A9 | ✅ | Clip, loop, speed, play automatically; video loop and mute, all live on a placed element. Chroma ⏳. |
 | A10 | ✅ | Full Aero set plus dwell and time-window triggers and variant actions; Simulate. |
 | A11 | ⏳ | |
-| A12 | ✅ | Elements panel: rename, duplicate, delete, start hidden. |
+| A12 | ✅ | Elements panel: Quick Look thumbnails, visibility switch, rename, duplicate, delete. GLB files show a symbol, as Quick Look can't draw them. |
 | A13 | 🟡 | Save, debounced autosave, save on background. Version history ⏳. |
-| A14 | ✅ | Downscale > 2048 px, warn > 100k triangles, sizes shown. |
+| A14 | 🟡 | Images downscaled above 2048 px, warning above 100k triangles, sizes shown. Textures inside USDZ and GLB models are not downscaled. |
 | A15 | ✅ | `UndoStack` snapshots, coalesced drags. |
 | A16 | ✅ | Preview as player. |
-| L1–L4, L6–L9, L11 | ✅ | `AuthorModel` anchors, `AnchorsPanel`, `MarkerRenderer`, `Experience.refreshSiteHint`. |
+| L1–L4, L6–L9, L11 | ✅ | `AuthorModel` anchors, `AnchorsPanel`, `MarkerRenderer`, `Experience.refreshSiteHint`. L4 generates markers; photographing an existing flat image as a marker is not built. L7: Save asks before keeping a weak scan. L8: Elements > Spaces starts or returns to a scan; the player tries each scan in turn until one matches. |
 | L5, L10 | ⏳ | |
-| P1–P10, P12 | ✅ | `PlayerModel`, `PlayerView`, `LibraryView` (QR via VisionKit). Object anchors ⏳. |
+| P1–P10, P12 | ✅ | `PlayerModel`, `PlayerView`, `LibraryView` (QR via VisionKit). Object anchors ⏳. A GPS-fallback element waits for a surface instead of being dropped. |
 | P11 | 🟡 | Large targets, VoiceOver labels and announcements, Reduce Motion. Needs an audit on device. |
-| S1–S6 | ✅ | `ExportPanel`, `DeepLink`, Info.plist. S2's "downscale on export" happens at import instead. |
+| S1–S6 | ✅ | `ExportPanel`, `DeepLink`, Info.plist. S2: size, 50 MB warning, and "Make images smaller" (1024 px) for image elements; model textures are not touched. |
 | S7–S9 | ⏳ | |
-| C1–C6, C8, C10 | ✅ | No network except user downloads; EXIF/location stripped at import; privacy manifest; walking banner; data-protection note. Road warnings (C8) are ⏳. |
-| C7 | ✅ | Documentation and App Store copy guidance in `docs/data-protection.md`. |
-| C9 | ❌ | The "report to NCAD" link on the NCAD build needs a build flag. |
+| C1–C6, C8, C10 | ✅ | No network except user downloads; EXIF/location stripped at import; privacy manifest; walking banner; data-protection note. C3: authors are asked for location only at "Pin to this location", players only when the experience uses places. Road warnings (C8) are ⏳. |
+| C7 | ✅ | README "Who it is for"; App Store copy guidance in `docs/data-protection.md`. |
+| C9 | ✅ | `ReportLink`: a mail link in the library, only on a build made with `FIS_REPORT_EMAIL`. |
 
 ## Known gaps
 
-- **First device build.** The AR and UI layers have not been compiled against the iOS 26 SDK. They have been through an independent API review, which caught and fixed a module-shadowing name clash, type ambiguities with SwiftUI and RealityKit, access control, actor isolation in initialisers, and several runtime issues. Still worth watching: `AudioFileResource.load` (deprecated in favour of async initialisers), `faceCulling` on materials, and strict-concurrency warnings.
+- **Converted GLBs on a device.** Conversion is tested in the Simulator, including a rendered frame of each test model mid-animation. SceneKit's exporter can differ between OS versions, so the first animated GLB imported on each new iOS release is worth a look. Materials come through SceneKit's conversion and can differ slightly from the static GLB loader's.
+- **Irish.** Every string in the catalogue has an Irish translation, all marked "needs review": they were machine-drafted and want a fluent reader. Import warnings, validator messages and marker-sheet text come from `FisCore` and are English only.
+- **Accessibility (P11).** Labels, announcements, large targets and Reduce Motion are in; a VoiceOver walk-through on a device has not been done.
+- **Still worth watching.** `AudioFileResource.load` (deprecated in favour of async initialisers) and strict-concurrency warnings in the ARKit layers.
 - **Field testing (PRD M0).** Relocalisation rates, geo availability at NCAD and the GPS fallback timing (30 s) are design values until the spike measures them.
 - **World maps in the sample.** `Samples/courtyard-hunt.arhunt` has markers and GPS but no scans, which can only be captured on a device. Its 3D assets are placeholder geometry.

@@ -1,0 +1,3946 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    " copy" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : " (cóip)"
+          }
+        }
+      }
+    },
+    "%@ %@ away, %@" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ %2$@ uait, %3$@"
+          }
+        }
+      }
+    },
+    "%@ files can't be imported. Convert to USDZ on a Mac (Reality Converter or the AROR pipeline)." : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ní féidir comhaid %@ a iompórtáil. Tiontaigh go USDZ iad ar Mac (Reality Converter nó píblíne AROR)."
+          }
+        }
+      }
+    },
+    "%@ is here." : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tá %@ anseo."
+          }
+        }
+      }
+    },
+    "%@ metres" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ méadar"
+          }
+        }
+      }
+    },
+    "%@×" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@×"
+          }
+        }
+      }
+    },
+    "%lld elements" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld eilimint"
+          }
+        }
+      }
+    },
+    "%lld of %lld found" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$lld as %2$lld aimsithe"
+          }
+        }
+      }
+    },
+    "3D model" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Samhail 3T"
+          }
+        }
+      }
+    },
+    "?" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "?"
+          }
+        }
+      }
+    },
+    "A behaviour is a trigger followed by steps. Actions in the same step run together; each step waits for the one before." : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Is éard is iompar ann ná truicear agus céimeanna ina dhiaidh. Ritheann gníomhartha sa chéim chéanna le chéile; fanann gach céim ar an gceann roimpi."
+          }
+        }
+      }
+    },
+    "A short line of text that floats in space and turns to face the viewer." : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Líne ghearr téacs a bhíonn ar snámh sa spás agus a chasann i dtreo an bhreathnóra."
+          }
+        }
+      }
+    },
+    "A variant must be the same kind of file as the element." : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Caithfidh leagan a bheith ar an gcineál céanna comhaid leis an eilimint."
+          }
+        }
+      }
+    },
+    "A web page with your statement, labels, interactions and credits: for hand-in, a degree show handout or your portfolio." : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Leathanach gréasáin le do ráiteas, lipéid, idirghníomhaíochtaí agus creidiúintí: le tabhairt isteach, mar bhileog do thaispeántas na céime nó do do phunann."
+          }
+        }
+      }
+    },
+    "A4 (18 cm)" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A4 (18 cm)"
+          }
+        }
+      }
+    },
+    "A5 (14 cm)" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A5 (14 cm)"
+          }
+        }
+      }
+    },
+    "A6 (10 cm)" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A6 (10 cm)"
+          }
+        }
+      }
+    },
+    "AR is still starting. Move the camera slowly for a moment, then try again." : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tá AR fós ag tosú. Bog an ceamara go mall ar feadh nóiméid, ansin bain triail eile as."
+          }
+        }
+      }
+    },
+    "AR isn't available right now." : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Níl AR ar fáil faoi láthair."
+          }
+        }
+      }
+    },
+    "About" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Faoi"
+          }
+        }
+      }
+    },
+    "About this experience" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Faoin eispéireas seo"
+          }
+        }
+      }
+    },
+    "Accessibility" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Inrochtaineacht"
+          }
+        }
+      }
+    },
+    "Across" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Trasna"
+          }
+        }
+      }
+    },
+    "Across (m)" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Trasna (m)"
+          }
+        }
+      }
+    },
+    "Add" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cuir leis"
+          }
+        }
+      }
+    },
+    "Add %@" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cuir %@ leis"
+          }
+        }
+      }
+    },
+    "Add a behaviour" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cuir iompar leis"
+          }
+        }
+      }
+    },
+    "Add a printed marker" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cuir marcóir priontáilte leis"
+          }
+        }
+      }
+    },
+    "Add a step" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cuir céim leis"
+          }
+        }
+      }
+    },
+    "Add behaviour" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cuir iompar leis"
+          }
+        }
+      }
+    },
+    "Add crit note" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cuir nóta léirmheasa leis"
+          }
+        }
+      }
+    },
+    "Add element" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cuir eilimint leis"
+          }
+        }
+      }
+    },
+    "Add marker" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cuir marcóir leis"
+          }
+        }
+      }
+    },
+    "Add text" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cuir téacs leis"
+          }
+        }
+      }
+    },
+    "Add to this step" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cuir leis an gcéim seo"
+          }
+        }
+      }
+    },
+    "Add to which experience?" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cuir le cén t-eispéireas?"
+          }
+        }
+      }
+    },
+    "Add variant" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cuir leagan leis"
+          }
+        }
+      }
+    },
+    "Add variant from Files" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cuir leagan leis ó Comhaid"
+          }
+        }
+      }
+    },
+    "Add variants to this element under Label, credit and variants." : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cuir leaganacha leis an eilimint seo faoi Lipéad, creidiúint agus leaganacha."
+          }
+        }
+      }
+    },
+    "Adjust" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Coigeartaigh"
+          }
+        }
+      }
+    },
+    "After being looked at" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tar éis féachaint air"
+          }
+        }
+      }
+    },
+    "All" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Uile"
+          }
+        }
+      }
+    },
+    "All rights reserved (with permission)" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gach ceart ar cosaint (le cead)"
+          }
+        }
+      }
+    },
+    "Alternative colours, materials, finishes or iterations of the same piece, to compare in place." : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dathanna, ábhair, bailchríocha nó atriallta eile den phíosa céanna, le cur i gcomparáid san áit."
+          }
+        }
+      }
+    },
+    "Always face the viewer" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bíodh a aghaidh ar an mbreathnóir i gcónaí"
+          }
+        }
+      }
+    },
+    "Anchors" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ancairí"
+          }
+        }
+      }
+    },
+    "Animation" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Beochan"
+          }
+        }
+      }
+    },
+    "Animation to keep" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "An bheochan le coinneáil"
+          }
+        }
+      }
+    },
+    "Animations" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Beochaintí"
+          }
+        }
+      }
+    },
+    "Anonymous" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gan ainm"
+          }
+        }
+      }
+    },
+    "Anyone with Fís can open this file from AirDrop, Files, Mail or a link. It works offline and doesn't depend on any server." : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Is féidir le duine ar bith a bhfuil Fís aige an comhad seo a oscailt ó AirDrop, Comhaid, Mail nó nasc. Oibríonn sé as líne agus níl sé ag brath ar fhreastalaí ar bith."
+          }
+        }
+      }
+    },
+    "Apple Location Anchors work here. Look at nearby buildings until it says Localised, then aim at the spot and tap Pin here." : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Oibríonn Ancairí Suímh Apple anseo. Féach ar fhoirgnimh in aice láimhe go dtí go ndeir sé Logánaithe, ansin dírigh ar an spota agus tapáil Pionnáil anseo."
+          }
+        }
+      }
+    },
+    "Approximate" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Neasach"
+          }
+        }
+      }
+    },
+    "Artist or designer" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ealaíontóir nó dearthóir"
+          }
+        }
+      }
+    },
+    "At certain times of day" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ag amanna áirithe den lá"
+          }
+        }
+      }
+    },
+    "Author" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Údar"
+          }
+        }
+      }
+    },
+    "Before you place it" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sula gcuireann tú in áit é"
+          }
+        }
+      }
+    },
+    "Behaviours" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Iompraíochtaí"
+          }
+        }
+      }
+    },
+    "CC BY" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "CC BY"
+          }
+        }
+      }
+    },
+    "CC BY-NC" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "CC BY-NC"
+          }
+        }
+      }
+    },
+    "CC BY-NC-ND" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "CC BY-NC-ND"
+          }
+        }
+      }
+    },
+    "CC BY-NC-SA" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "CC BY-NC-SA"
+          }
+        }
+      }
+    },
+    "CC BY-ND" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "CC BY-ND"
+          }
+        }
+      }
+    },
+    "CC BY-SA" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "CC BY-SA"
+          }
+        }
+      }
+    },
+    "CC0 (public domain)" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "CC0 (fearann poiblí)"
+          }
+        }
+      }
+    },
+    "Cancel" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cealaigh"
+          }
+        }
+      }
+    },
+    "Checks" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Seiceálacha"
+          }
+        }
+      }
+    },
+    "Choose a sound element as the target" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Roghnaigh eilimint fuaime mar sprioc"
+          }
+        }
+      }
+    },
+    "Clip" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gearrthóg"
+          }
+        }
+      }
+    },
+    "Close" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dún"
+          }
+        }
+      }
+    },
+    "Communication Design" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dearadh Cumarsáide"
+          }
+        }
+      }
+    },
+    "Completion message" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Teachtaireacht chríochnaithe"
+          }
+        }
+      }
+    },
+    "Couldn't export" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Níorbh fhéidir easpórtáil"
+          }
+        }
+      }
+    },
+    "Couldn't open" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Níorbh fhéidir é a oscailt"
+          }
+        }
+      }
+    },
+    "Create" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cruthaigh"
+          }
+        }
+      }
+    },
+    "Creator" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cruthaitheoir"
+          }
+        }
+      }
+    },
+    "Credit" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Creidiúint"
+          }
+        }
+      }
+    },
+    "Credit and licence" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Admháil agus ceadúnas"
+          }
+        }
+      }
+    },
+    "Credits" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Admhálacha"
+          }
+        }
+      }
+    },
+    "Crit" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Léirmheas"
+          }
+        }
+      }
+    },
+    "Crit notes" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nótaí léirmheasa"
+          }
+        }
+      }
+    },
+    "Fís" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fís"
+          }
+        }
+      }
+    },
+    "Current space" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "An spás reatha"
+          }
+        }
+      }
+    },
+    "Degrees" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Céimeanna"
+          }
+        }
+      }
+    },
+    "Delete" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Scrios"
+          }
+        }
+      }
+    },
+    "Delete behaviour" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Scrios iompar"
+          }
+        }
+      }
+    },
+    "Delete “%@”?" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Scrios “%@”?"
+          }
+        }
+      }
+    },
+    "Depth" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Doimhneacht"
+          }
+        }
+      }
+    },
+    "Describe what someone would see, plainly, in a sentence or two." : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Déan cur síos simplí, in abairt nó dhó, ar a bhfeicfeadh duine."
+          }
+        }
+      }
+    },
+    "Description" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cur síos"
+          }
+        }
+      }
+    },
+    "Description for VoiceOver" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cur síos do VoiceOver"
+          }
+        }
+      }
+    },
+    "Deselect" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Díroghnaigh"
+          }
+        }
+      }
+    },
+    "Design size" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Méid deartha"
+          }
+        }
+      }
+    },
+    "Dimensions" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Toisí"
+          }
+        }
+      }
+    },
+    "Discard" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Caith uait"
+          }
+        }
+      }
+    },
+    "Discipline" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Disciplín"
+          }
+        }
+      }
+    },
+    "Document your work" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Déan taifead ar do shaothar"
+          }
+        }
+      }
+    },
+    "Done" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Déanta"
+          }
+        }
+      }
+    },
+    "Downloading…" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Á íoslódáil…"
+          }
+        }
+      }
+    },
+    "Drop onto surface" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Leag ar an dromchla"
+          }
+        }
+      }
+    },
+    "Duplicate" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dúbláil"
+          }
+        }
+      }
+    },
+    "Edit behaviour" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cuir iompar in eagar"
+          }
+        }
+      }
+    },
+    "Edit title, statement and completion message" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cuir an teideal, an ráiteas agus an teachtaireacht chríochnaithe in eagar"
+          }
+        }
+      }
+    },
+    "Elements" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Eilimintí"
+          }
+        }
+      }
+    },
+    "Elements placed in an earlier scan appear when you look around that space." : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Feictear eilimintí a cuireadh i scanadh níos luaithe nuair a fhéachann tú timpeall an spáis sin."
+          }
+        }
+      }
+    },
+    "Exhibition catalogue" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Catalóg taispeántais"
+          }
+        }
+      }
+    },
+    "Experience file (.arhunt)" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Comhad eispéiris (.arhunt)"
+          }
+        }
+      }
+    },
+    "Experiences you open from AirDrop, Files, a link or a QR code appear here." : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Feictear anseo eispéiris a osclaíonn tú ó AirDrop, Comhaid, nasc nó cód QR."
+          }
+        }
+      }
+    },
+    "Face viewer" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aghaidh ar an mbreathnóir"
+          }
+        }
+      }
+    },
+    "Factor" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fachtóir"
+          }
+        }
+      }
+    },
+    "Fade (s)" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Céimnigh (s)"
+          }
+        }
+      }
+    },
+    "File" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Comhad"
+          }
+        }
+      }
+    },
+    "File size" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Méid an chomhaid"
+          }
+        }
+      }
+    },
+    "Files of type .%@ can't be imported." : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ní féidir comhaid de chineál .%@ a iompórtáil."
+          }
+        }
+      }
+    },
+    "Fine Art Media" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Meáin Mhínealaíne"
+          }
+        }
+      }
+    },
+    "Fit to size" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Oiriúnaigh don mhéid"
+          }
+        }
+      }
+    },
+    "Forget what you've found on this device?" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Déan dearmad ar a bhfuil aimsithe agat ar an ngléas seo?"
+          }
+        }
+      }
+    },
+    "Forward" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ar aghaidh"
+          }
+        }
+      }
+    },
+    "Forward (m)" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ar aghaidh (m)"
+          }
+        }
+      }
+    },
+    "Found" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aimsithe"
+          }
+        }
+      }
+    },
+    "Found %@." : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aimsíodh %@."
+          }
+        }
+      }
+    },
+    "Found list" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Liosta na n-aimsithe"
+          }
+        }
+      }
+    },
+    "From" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ó"
+          }
+        }
+      }
+    },
+    "From Files" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ó Chomhaid"
+          }
+        }
+      }
+    },
+    "From Photos" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ó Ghrianghraif"
+          }
+        }
+      }
+    },
+    "GPS area" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Limistéar GPS"
+          }
+        }
+      }
+    },
+    "GPS fallback" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cúltaca GPS"
+          }
+        }
+      }
+    },
+    "GPS only: players are guided to within 5–15 m, then content appears on the nearest surface." : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "GPS amháin: treoraítear imreoirí go dtí laistigh de 5–15 m, ansin feictear an t-ábhar ar an dromchla is gaire."
+          }
+        }
+      }
+    },
+    "Height" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Airde"
+          }
+        }
+      }
+    },
+    "Hidden" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "I bhfolach"
+          }
+        }
+      }
+    },
+    "Hide" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Folaigh"
+          }
+        }
+      }
+    },
+    "How players will find it" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Conas a aimseoidh imreoirí é"
+          }
+        }
+      }
+    },
+    "If triggered again" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Má thruicearaítear arís é"
+          }
+        }
+      }
+    },
+    "Image" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Íomhá"
+          }
+        }
+      }
+    },
+    "Images made smaller: %@ saved." : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Laghdaíodh na híomhánna: sábháladh %@."
+          }
+        }
+      }
+    },
+    "Images over %lld px are reduced inside this experience to make the file smaller. Your originals in Photos or Files are untouched, but the copies here can't be made larger again." : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Laghdaítear íomhánna os cionn %lld px laistigh den eispéireas seo chun an comhad a dhéanamh níos lú. Ní bhaintear do do bhunchóipeanna i Grianghraif ná i Comhaid, ach ní féidir na cóipeanna anseo a mhéadú arís."
+          }
+        }
+      }
+    },
+    "Import" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Iompórtáil"
+          }
+        }
+      }
+    },
+    "In view this session" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Le feiceáil sa seisiún seo"
+          }
+        }
+      }
+    },
+    "Include crit notes" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cuir nótaí léirmheasa san áireamh"
+          }
+        }
+      }
+    },
+    "Issue" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fadhb"
+          }
+        }
+      }
+    },
+    "It will be removed from this device, along with what you found in it. This can't be undone." : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bainfear den ghléas seo é, mar aon lena bhfuil aimsithe agat ann. Ní féidir é seo a chealú."
+          }
+        }
+      }
+    },
+    "It's nearby. Look around." : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tá sé in aice láimhe. Féach thart."
+          }
+        }
+      }
+    },
+    "Its files are missing or damaged. Go back and delete it, then open the original file again." : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tá a chuid comhad ar iarraidh nó damáistithe. Téigh siar agus scrios é, ansin oscail an bunchomhad arís."
+          }
+        }
+      }
+    },
+    "Keep scanning" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lean ort ag scanadh"
+          }
+        }
+      }
+    },
+    "Kind" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cineál"
+          }
+        }
+      }
+    },
+    "Label" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lipéad"
+          }
+        }
+      }
+    },
+    "Label, credit and variants" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lipéad, admháil agus leaganacha"
+          }
+        }
+      }
+    },
+    "Leave a note" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fág nóta"
+          }
+        }
+      }
+    },
+    "Leave note on the whole piece" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fág nóta ar an bpíosa iomlán"
+          }
+        }
+      }
+    },
+    "Leave note on “%@”" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fág nóta ar “%@”"
+          }
+        }
+      }
+    },
+    "Let players tap to compare" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lig d'imreoirí tapáil chun comparáid a dhéanamh"
+          }
+        }
+      }
+    },
+    "Licence" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ceadúnas"
+          }
+        }
+      }
+    },
+    "Link" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nasc"
+          }
+        }
+      }
+    },
+    "Link marker" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nasc marcóir"
+          }
+        }
+      }
+    },
+    "Localised" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Logánaithe"
+          }
+        }
+      }
+    },
+    "Localising… look at building fronts" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Á logánú… féach ar aghaidheanna foirgneamh"
+          }
+        }
+      }
+    },
+    "Location anchor" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ancaire suímh"
+          }
+        }
+      }
+    },
+    "Location anchors aren't available here, so players will be guided to within about %lld m by GPS. Walk slowly around the spot for 30 seconds to strengthen the scan, then save." : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Níl ancairí suímh ar fáil anseo, mar sin treorófar imreoirí go dtí thart ar %lld m den spota le GPS. Siúil go mall timpeall an spota ar feadh 30 soicind chun an scanadh a neartú, ansin sábháil."
+          }
+        }
+      }
+    },
+    "Location is off for Fís. Turn it on in Settings to pin elements to places." : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tá suíomh múchta do Fís. Cuir ar siúl é i Socruithe chun eilimintí a phionnáil d'áiteanna."
+          }
+        }
+      }
+    },
+    "Lock at 1:1" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Glasáil ag 1:1"
+          }
+        }
+      }
+    },
+    "Look around the space you scanned last time to bring your elements back." : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Féach timpeall an spáis a scan tú an uair dheireanach chun d'eilimintí a thabhairt ar ais."
+          }
+        }
+      }
+    },
+    "Look around the space you scanned to bring its elements back." : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Féach timpeall an spáis a scan tú chun a chuid eilimintí a thabhairt ar ais."
+          }
+        }
+      }
+    },
+    "Look at" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Féach ar"
+          }
+        }
+      }
+    },
+    "Look up while you walk" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Féach suas agus tú ag siúl"
+          }
+        }
+      }
+    },
+    "Looked at for %lld s" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Breathnaithe air ar feadh %lld s"
+          }
+        }
+      }
+    },
+    "Loop" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lúb"
+          }
+        }
+      }
+    },
+    "Make %lld images smaller (%lld px)" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Laghdaigh %1$lld íomhá (%2$lld px)"
+          }
+        }
+      }
+    },
+    "Make catalogue" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Déan catalóg"
+          }
+        }
+      }
+    },
+    "Make images smaller?" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Laghdaigh na híomhánna?"
+          }
+        }
+      }
+    },
+    "Make marker sheets" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Déan bileoga marcóirí"
+          }
+        }
+      }
+    },
+    "Make smaller" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Laghdaigh"
+          }
+        }
+      }
+    },
+    "Make your first experience" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Déan do chéad eispéireas"
+          }
+        }
+      }
+    },
+    "Map" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Léarscáil"
+          }
+        }
+      }
+    },
+    "Marker added. Print it from Share → Marker sheets, fix it near “%@”, then point the camera at it to link them." : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cuireadh marcóir leis. Priontáil é ó Comhroinn → Bileoga marcóirí, greamaigh é gar do “%@”, ansin dírigh an ceamara air chun iad a nascadh."
+          }
+        }
+      }
+    },
+    "Marker linked to “%@”." : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nascadh an marcóir le “%@”."
+          }
+        }
+      }
+    },
+    "Marker-precise" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Beacht le marcóir"
+          }
+        }
+      }
+    },
+    "Markers are the most reliable anchor, especially for hunts with children. Location pins help players find the spot outdoors." : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Is iad marcóirí an t-ancaire is iontaofa, go háirithe do thóraíochtaí le páistí. Cabhraíonn pionnaí suímh le himreoirí an spota a aimsiú lasmuigh."
+          }
+        }
+      }
+    },
+    "Matching this place…" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ag meaitseáil na háite seo…"
+          }
+        }
+      }
+    },
+    "Matching this place… move slowly and look at what you scanned." : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ag meaitseáil na háite seo… bog go mall agus féach ar an méid a scan tú."
+          }
+        }
+      }
+    },
+    "Measured now" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tomhaiste anois"
+          }
+        }
+      }
+    },
+    "Measured size" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Méid tomhaiste"
+          }
+        }
+      }
+    },
+    "Medium" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Meán"
+          }
+        }
+      }
+    },
+    "Message" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Teachtaireacht"
+          }
+        }
+      }
+    },
+    "Move" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bog"
+          }
+        }
+      }
+    },
+    "Move a little more slowly." : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bog beagán níos moille."
+          }
+        }
+      }
+    },
+    "Move to" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bog go"
+          }
+        }
+      }
+    },
+    "Mute" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Balbhaigh"
+          }
+        }
+      }
+    },
+    "Muted" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Balbhaithe"
+          }
+        }
+      }
+    },
+    "My experiences" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mo chuid eispéireas"
+          }
+        }
+      }
+    },
+    "My own work" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mo shaothar féin"
+          }
+        }
+      }
+    },
+    "Name" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ainm"
+          }
+        }
+      }
+    },
+    "Nearby" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "In aice láimhe"
+          }
+        }
+      }
+    },
+    "New experience" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Eispéireas nua"
+          }
+        }
+      }
+    },
+    "New scan started. Elements you place now belong to this space." : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tosaíodh scanadh nua. Baineann na heilimintí a chuireann tú anois leis an spás seo."
+          }
+        }
+      }
+    },
+    "New variant name (e.g. Brushed steel)" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ainm an leagain nua (m.sh. Cruach scuabtha)"
+          }
+        }
+      }
+    },
+    "Next variant" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "An chéad leagan eile"
+          }
+        }
+      }
+    },
+    "No surface found below." : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Níor aimsíodh dromchla thíos."
+          }
+        }
+      }
+    },
+    "Not anchored" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gan ancaire"
+          }
+        }
+      }
+    },
+    "Not found yet" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gan aimsiú fós"
+          }
+        }
+      }
+    },
+    "Not linked yet: point the camera at the printed marker while the element is in place." : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gan nascadh fós: dírigh an ceamara ar an marcóir priontáilte fad is atá an eilimint ina háit."
+          }
+        }
+      }
+    },
+    "Not localised yet. Point at building fronts and street features." : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gan logánú fós. Dírigh ar aghaidheanna foirgneamh agus ar ghnéithe sráide."
+          }
+        }
+      }
+    },
+    "Not placed in this session" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gan cur in áit sa seisiún seo"
+          }
+        }
+      }
+    },
+    "Note" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nóta"
+          }
+        }
+      }
+    },
+    "Notes float where you are standing, beside the element they are about. Share the file back to the author when you're done." : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bíonn nótaí ar snámh san áit a bhfuil tú i do sheasamh, in aice leis an eilimint lena mbaineann siad. Comhroinn an comhad ar ais leis an údar nuair a bheidh tú réidh."
+          }
+        }
+      }
+    },
+    "Nothing selected" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Níl aon rud roghnaithe"
+          }
+        }
+      }
+    },
+    "OK" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "OK"
+          }
+        }
+      }
+    },
+    "Object" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Réad"
+          }
+        }
+      }
+    },
+    "Object-precise" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Beacht le réad"
+          }
+        }
+      }
+    },
+    "One A4 page per marker at the right size. Print at 100%, without “fit to page”." : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Leathanach A4 amháin in aghaidh an mharcóra ar an méid ceart. Priontáil ag 100%, gan “oiriúnaigh don leathanach”."
+          }
+        }
+      }
+    },
+    "One experience can cover several rooms or sites. Each has its own scan. A player's device tries the nearest scan first, then the others, until one matches where they are. Your work here is saved before you switch." : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Is féidir le heispéireas amháin roinnt seomraí nó láithreán a chlúdach. Tá a scanadh féin ag gach ceann. Triaileann gléas an imreora an scanadh is gaire ar dtús, ansin na cinn eile, go dtí go mbíonn ceann acu ag teacht leis an áit ina bhfuil sé. Sábháiltear do chuid oibre anseo sula n-athraíonn tú."
+          }
+        }
+      }
+    },
+    "Only ever once" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Uair amháin riamh"
+          }
+        }
+      }
+    },
+    "Open" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Oscailte"
+          }
+        }
+      }
+    },
+    "Open a file" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Oscail comhad"
+          }
+        }
+      }
+    },
+    "Open original link" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Oscail an nasc bunaidh"
+          }
+        }
+      }
+    },
+    "Opened" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Oscailte"
+          }
+        }
+      }
+    },
+    "Original" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bunleagan"
+          }
+        }
+      }
+    },
+    "Over (s)" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Thar (s)"
+          }
+        }
+      }
+    },
+    "Over 50 MB: email and Messages may refuse it. Share by AirDrop, or upload it and share a QR code." : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Os cionn 50 MB: d'fhéadfadh ríomhphost agus Teachtaireachtaí é a dhiúltú. Comhroinn le AirDrop, nó uaslódáil é agus comhroinn cód QR."
+          }
+        }
+      }
+    },
+    "Own work" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Saothar féin"
+          }
+        }
+      }
+    },
+    "Pin here" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Greamaigh anseo"
+          }
+        }
+      }
+    },
+    "Pin to location" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pionnáil do shuíomh"
+          }
+        }
+      }
+    },
+    "Pin to this location" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Greamaigh den láthair seo"
+          }
+        }
+      }
+    },
+    "Pinned to a printed marker: centimetre-accurate whenever the marker is in view. The most reliable option." : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pionnáilte do mharcóir priontáilte: cruinn go dtí an ceintiméadar aon uair a bhíonn an marcóir le feiceáil. An rogha is iontaofa."
+          }
+        }
+      }
+    },
+    "Pinned to a recognised object, such as a sculpture or bench." : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pionnáilte do réad aitheanta, amhail dealbh nó binse."
+          }
+        }
+      }
+    },
+    "Pinned to a scan of this space: centimetre-accurate once a player's device recognises it. Changes in lighting or furniture can stop it matching." : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pionnáilte do scanadh den spás seo: cruinn go dtí an ceintiméadar a luaithe a aithníonn gléas an imreora é. Is féidir le hathruithe ar an soilsiú nó ar an troscán cosc a chur ar an meaitseáil."
+          }
+        }
+      }
+    },
+    "Pinned with Apple Location Anchors: within a metre outdoors, facing the right way." : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pionnáilte le hAncairí Suímh Apple: laistigh de mhéadar lasmuigh, agus a aghaidh sa treo ceart."
+          }
+        }
+      }
+    },
+    "Pinned. Street-precise for players with a supported iPhone." : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pionnáilte. Beacht ar leibhéal na sráide d'imreoirí a bhfuil iPhone tacaithe acu."
+          }
+        }
+      }
+    },
+    "Place at the crosshair" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cuir ag an gcrosghrua"
+          }
+        }
+      }
+    },
+    "Play" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Seinn"
+          }
+        }
+      }
+    },
+    "Play animation" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Seinn beochan"
+          }
+        }
+      }
+    },
+    "Play automatically" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Seinn go huathoibríoch"
+          }
+        }
+      }
+    },
+    "Play sound" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Seinn fuaim"
+          }
+        }
+      }
+    },
+    "Play video" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Seinn físeán"
+          }
+        }
+      }
+    },
+    "Players may not find your elements here. Walk slowly around the spot for 20 to 30 seconds, looking at textured surfaces from different angles, until the status line says the scan is good. Then save." : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "B'fhéidir nach n-aimseoidh imreoirí d'eilimintí anseo. Siúil go mall timpeall an spota ar feadh 20 go 30 soicind, ag féachaint ar dhromchlaí uigeacha ó uillinneacha éagsúla, go dtí go ndeir an líne stádais go bhfuil an scanadh go maith. Sábháil ansin."
+          }
+        }
+      }
+    },
+    "Plays the element's own sound" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Seinneann sé fuaim na heiliminte féin"
+          }
+        }
+      }
+    },
+    "Point at something with more detail or light." : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dírigh ar rud a bhfuil níos mó sonraí nó solais air."
+          }
+        }
+      }
+    },
+    "Position (metres from its anchor)" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Suíomh (méadair óna ancaire)"
+          }
+        }
+      }
+    },
+    "Prepare the experience file" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ullmhaigh comhad an eispéiris"
+          }
+        }
+      }
+    },
+    "Preview as player" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Réamhamharc mar imreoir"
+          }
+        }
+      }
+    },
+    "Preview of the image" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Réamhamharc ar an íomhá"
+          }
+        }
+      }
+    },
+    "Preview of the model. Drag to turn it." : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Réamhamharc ar an tsamhail. Tarraing chun í a chasadh."
+          }
+        }
+      }
+    },
+    "Previewing as player" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Réamhamharc mar imreoir"
+          }
+        }
+      }
+    },
+    "Printed marker" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Marcóir priontáilte"
+          }
+        }
+      }
+    },
+    "Printed marker size" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Méid an mharcóra phriontáilte"
+          }
+        }
+      }
+    },
+    "Printed markers" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Marcóirí priontáilte"
+          }
+        }
+      }
+    },
+    "Product Design" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dearadh Táirgí"
+          }
+        }
+      }
+    },
+    "Project ideas for Fine Art Media, Product Design and Communication Design." : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Smaointe tionscadail do Mheáin Mhínealaíne, Dearadh Táirgí agus Dearadh Cumarsáide."
+          }
+        }
+      }
+    },
+    "QR code" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cód QR"
+          }
+        }
+      }
+    },
+    "QR code for a hosted file" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cód QR do chomhad óstáilte"
+          }
+        }
+      }
+    },
+    "QR code that opens this experience" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cód QR a osclaíonn an t-eispéireas seo"
+          }
+        }
+      }
+    },
+    "Question" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ceist"
+          }
+        }
+      }
+    },
+    "Recognised this place. Your elements are back." : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aithníodh an áit seo. Tá d'eilimintí ar ais."
+          }
+        }
+      }
+    },
+    "Record a documentation video" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Taifead físeán doiciméadúcháin"
+          }
+        }
+      }
+    },
+    "Record where every asset came from. The catalogue lists credits, and flags licences that limit how the work can be shown or sold." : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Taifead cá as ar tháinig gach sócmhainn. Liostaíonn an chatalóg creidiúintí, agus cuireann sí in iúl ceadúnais a chuireann srian ar an gcaoi ar féidir an saothar a thaispeáint nó a dhíol."
+          }
+        }
+      }
+    },
+    "Redo" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Athdhéan"
+          }
+        }
+      }
+    },
+    "Reflect" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Machnaigh"
+          }
+        }
+      }
+    },
+    "Remix a copy" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Athmheasc cóip"
+          }
+        }
+      }
+    },
+    "Remove" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bain"
+          }
+        }
+      }
+    },
+    "Remove action" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bain gníomh"
+          }
+        }
+      }
+    },
+    "Remove anchor" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bain ancaire"
+          }
+        }
+      }
+    },
+    "Remove variant" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bain leagan"
+          }
+        }
+      }
+    },
+    "Rename" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Athainmnigh"
+          }
+        }
+      }
+    },
+    "Reply (optional)" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Freagra (roghnach)"
+          }
+        }
+      }
+    },
+    "Reply: %@" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Freagra: %@"
+          }
+        }
+      }
+    },
+    "Report this experience" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tuairiscigh an t-eispéireas seo"
+          }
+        }
+      }
+    },
+    "Resolve" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Réitigh"
+          }
+        }
+      }
+    },
+    "Resolve crit note" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Réitigh nóta léirmheasa"
+          }
+        }
+      }
+    },
+    "Resolve note" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Réitigh nóta"
+          }
+        }
+      }
+    },
+    "Resolved" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Réitithe"
+          }
+        }
+      }
+    },
+    "Roll" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rollaigh"
+          }
+        }
+      }
+    },
+    "Rotate" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rothlaigh"
+          }
+        }
+      }
+    },
+    "Rotation (degrees)" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rothlú (céimeanna)"
+          }
+        }
+      }
+    },
+    "Save" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sábháil"
+          }
+        }
+      }
+    },
+    "Save anyway" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sábháil mar sin féin"
+          }
+        }
+      }
+    },
+    "Save to anchor this element to the scan of this space." : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sábháil chun an eilimint seo a ancairiú le scanadh an spáis seo."
+          }
+        }
+      }
+    },
+    "Saved the experience, but not the scan: %@" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sábháladh an t-eispéireas, ach níor sábháladh an scanadh: %@"
+          }
+        }
+      }
+    },
+    "Saved to Photos." : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sábháilte i nGrianghraif."
+          }
+        }
+      }
+    },
+    "Saved, but the scan is weak. Walk slowly around the area and save again." : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sábháilte, ach tá an scanadh lag. Siúil go mall timpeall an cheantair agus sábháil arís."
+          }
+        }
+      }
+    },
+    "Scale" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Scála"
+          }
+        }
+      }
+    },
+    "Scale is locked to the design size" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tá an scála faoi ghlas ag an méid deartha"
+          }
+        }
+      }
+    },
+    "Scale model to these dimensions" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Scálaigh an tsamhail go dtí na toisí seo"
+          }
+        }
+      }
+    },
+    "Scan" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Scanadh"
+          }
+        }
+      }
+    },
+    "Scan a QR code" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Scan cód QR"
+          }
+        }
+      }
+    },
+    "Scan another space" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Scan spás eile"
+          }
+        }
+      }
+    },
+    "Scan of this space" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Scanadh an spáis seo"
+          }
+        }
+      }
+    },
+    "Scan: building" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Scanadh: á thógáil"
+          }
+        }
+      }
+    },
+    "Scan: good" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Scanadh: go maith"
+          }
+        }
+      }
+    },
+    "Scan: not started" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Scanadh: gan tosú"
+          }
+        }
+      }
+    },
+    "Scan: weak, keep moving" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Scanadh: lag, lean ort ag bogadh"
+          }
+        }
+      }
+    },
+    "Seconds" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Soicindí"
+          }
+        }
+      }
+    },
+    "Set state" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Socraigh staid"
+          }
+        }
+      }
+    },
+    "Set the real dimensions of the object and lock it at 1:1, so it sits in the room exactly as big as it would be." : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Socraigh fíorthoisí an ruda agus cuir faoi ghlas ag 1:1 é, ionas go suíonn sé sa seomra chomh mór díreach agus a bheadh sé."
+          }
+        }
+      }
+    },
+    "Share" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Comhroinn"
+          }
+        }
+      }
+    },
+    "Share %@" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Comhroinn %@"
+          }
+        }
+      }
+    },
+    "Share QR code" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Comhroinn cód QR"
+          }
+        }
+      }
+    },
+    "Share and export" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Comhroinn agus easpórtáil"
+          }
+        }
+      }
+    },
+    "Share catalogue" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Comhroinn an chatalóg"
+          }
+        }
+      }
+    },
+    "Share marker sheets (PDF)" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Comhroinn bileoga marcóirí (PDF)"
+          }
+        }
+      }
+    },
+    "Show" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Taispeáin"
+          }
+        }
+      }
+    },
+    "Show notes in the scene" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Taispeáin nótaí sa radharc"
+          }
+        }
+      }
+    },
+    "Show on nearest surface if nothing better is found" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Taispeáin ar an dromchla is gaire mura n-aimsítear aon rud níos fearr"
+          }
+        }
+      }
+    },
+    "Simulate" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ionsamhlaigh"
+          }
+        }
+      }
+    },
+    "Site-precise" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Beacht go leibhéal láithreáin"
+          }
+        }
+      }
+    },
+    "Size" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Méid"
+          }
+        }
+      }
+    },
+    "Snap to surface" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Greamaigh den dromchla"
+          }
+        }
+      }
+    },
+    "Something went wrong" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tharla earráid"
+          }
+        }
+      }
+    },
+    "Sound" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fuaim"
+          }
+        }
+      }
+    },
+    "Source (e.g. Sketchfab, own scan)" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Foinse (m.sh. Sketchfab, scanadh féin)"
+          }
+        }
+      }
+    },
+    "Space %lld" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Spás %lld"
+          }
+        }
+      }
+    },
+    "Spaces" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Spásanna"
+          }
+        }
+      }
+    },
+    "Speed" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Luas"
+          }
+        }
+      }
+    },
+    "Spin" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cas"
+          }
+        }
+      }
+    },
+    "Start again" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tosaigh arís"
+          }
+        }
+      }
+    },
+    "Start hidden" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tosaigh i bhfolach"
+          }
+        }
+      }
+    },
+    "Start over" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tosaigh as an nua"
+          }
+        }
+      }
+    },
+    "Start visible" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tosaigh infheicthe"
+          }
+        }
+      }
+    },
+    "Starting up… move the device gently." : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ag tosú… bog an gléas go réidh."
+          }
+        }
+      }
+    },
+    "Starts hidden" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tosaíonn i bhfolach"
+          }
+        }
+      }
+    },
+    "Starts visible" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tosaíonn infheicthe"
+          }
+        }
+      }
+    },
+    "State" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Staid"
+          }
+        }
+      }
+    },
+    "Statement" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ráiteas"
+          }
+        }
+      }
+    },
+    "Step %lld" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Céim %lld"
+          }
+        }
+      }
+    },
+    "Still matching this place. Try a different angle, or look for a printed marker." : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fós ag meaitseáil na háite seo. Bain triail as uillinn eile, nó cuardaigh marcóir priontáilte."
+          }
+        }
+      }
+    },
+    "Stop animation" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Stop beochan"
+          }
+        }
+      }
+    },
+    "Stop preview" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Stop an réamhamharc"
+          }
+        }
+      }
+    },
+    "Stop recording" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Stop an taifeadadh"
+          }
+        }
+      }
+    },
+    "Street-precise" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Beacht go leibhéal sráide"
+          }
+        }
+      }
+    },
+    "Strength" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Láidreacht"
+          }
+        }
+      }
+    },
+    "Studio briefs" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Treoracha stiúideo"
+          }
+        }
+      }
+    },
+    "Suggestion" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Moladh"
+          }
+        }
+      }
+    },
+    "Switch variant" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Athraigh leagan"
+          }
+        }
+      }
+    },
+    "Switches whether players see this element at the start" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Athraíonn sé cibé an bhfeiceann imreoirí an eilimint seo ag an tús"
+          }
+        }
+      }
+    },
+    "Take a documentation photo" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tóg grianghraf doiciméadúcháin"
+          }
+        }
+      }
+    },
+    "Tap an element to adjust it." : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tapáil eilimint chun í a choigeartú."
+          }
+        }
+      }
+    },
+    "Tap an element to give it behaviours." : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tapáil eilimint chun iompair a thabhairt di."
+          }
+        }
+      }
+    },
+    "Tap an element to see its anchors." : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tapáil eilimint chun a hancairí a fheiceáil."
+          }
+        }
+      }
+    },
+    "Tap to cycle" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tapáil chun dul tríothu"
+          }
+        }
+      }
+    },
+    "Target" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sprioc"
+          }
+        }
+      }
+    },
+    "Text" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Téacs"
+          }
+        }
+      }
+    },
+    "That QR code isn't a link to an experience." : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ní nasc chuig eispéireas é an cód QR sin."
+          }
+        }
+      }
+    },
+    "That item couldn't be loaded from Photos. If it is in iCloud, open it in Photos first so it downloads." : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Níorbh fhéidir an mhír sin a lódáil ó Grianghraif. Má tá sí in iCloud, oscail i Grianghraif ar dtús í ionas go n-íoslódálfar í."
+          }
+        }
+      }
+    },
+    "That scan has no saved map yet." : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Níl léarscáil shábháilte ag an scanadh sin fós."
+          }
+        }
+      }
+    },
+    "The scan of this space is weak" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tá scanadh an spáis seo lag"
+          }
+        }
+      }
+    },
+    "This element" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "An eilimint seo"
+          }
+        }
+      }
+    },
+    "This experience can't be opened" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ní féidir an t-eispéireas seo a oscailt"
+          }
+        }
+      }
+    },
+    "This experience was made with a newer version of the app and can't be edited." : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rinneadh an t-eispéireas seo le leagan níos nuaí den aip agus ní féidir é a chur in eagar."
+          }
+        }
+      }
+    },
+    "This space couldn't be saved yet, so you're still in it. Keep scanning, then try again." : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Níorbh fhéidir an spás seo a shábháil fós, mar sin tá tú fós ann. Lean ort ag scanadh, ansin bain triail eile as."
+          }
+        }
+      }
+    },
+    "Tilt" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Claon"
+          }
+        }
+      }
+    },
+    "Title" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Teideal"
+          }
+        }
+      }
+    },
+    "To strengthen the scan, walk slowly around the spot for 20–30 seconds, looking at textured surfaces from different angles. Then save." : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Chun an scanadh a neartú, siúil go mall timpeall an spota ar feadh 20–30 soicind, ag féachaint ar dhromchlaí uigeacha ó uillinneacha éagsúla. Sábháil ansin."
+          }
+        }
+      }
+    },
+    "Triangles" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Triantáin"
+          }
+        }
+      }
+    },
+    "Trigger" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Truicear"
+          }
+        }
+      }
+    },
+    "True size" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fíormhéid"
+          }
+        }
+      }
+    },
+    "Turn" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cas"
+          }
+        }
+      }
+    },
+    "Undo" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cealaigh"
+          }
+        }
+      }
+    },
+    "Unknown" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Anaithnid"
+          }
+        }
+      }
+    },
+    "Until" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Go dtí"
+          }
+        }
+      }
+    },
+    "Untitled" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gan teideal"
+          }
+        }
+      }
+    },
+    "Up" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Suas"
+          }
+        }
+      }
+    },
+    "Up (m)" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Suas (m)"
+          }
+        }
+      }
+    },
+    "Upload the file anywhere that gives a direct https link (a college server, a GitHub release, iCloud). Scanning the code downloads and opens it." : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Uaslódáil an comhad áit ar bith a thugann nasc díreach https (freastalaí coláiste, eisiúint GitHub, iCloud). Nuair a scantar an cód, íoslódáiltear agus osclaítear é."
+          }
+        }
+      }
+    },
+    "Use an https:// link." : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Úsáid nasc https://."
+          }
+        }
+      }
+    },
+    "Uses" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Úsáideann"
+          }
+        }
+      }
+    },
+    "Variant" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Leagan"
+          }
+        }
+      }
+    },
+    "Variant note" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nóta leagain"
+          }
+        }
+      }
+    },
+    "Variants" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Leaganacha"
+          }
+        }
+      }
+    },
+    "Video" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Físeán"
+          }
+        }
+      }
+    },
+    "Visibility" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Infheictheacht"
+          }
+        }
+      }
+    },
+    "Visible (unlock)" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Infheicthe (díghlasáil)"
+          }
+        }
+      }
+    },
+    "Wait" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fan"
+          }
+        }
+      }
+    },
+    "Wait until finished" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fan go mbeidh sé críochnaithe"
+          }
+        }
+      }
+    },
+    "Waiting for GPS… try again in a moment, outdoors if you can." : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ag fanacht le GPS… bain triail eile as i gceann nóiméid, lasmuigh más féidir."
+          }
+        }
+      }
+    },
+    "Wall label" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lipéad balla"
+          }
+        }
+      }
+    },
+    "What a gallery would print beside the work. It appears in the exhibition catalogue." : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "An rud a phriontálfadh gailearaí in aice leis an saothar. Feictear i gcatalóg an taispeántais é."
+          }
+        }
+      }
+    },
+    "What the work is about, in your words. It appears in the catalogue and when players open the experience." : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cad faoi a bhfuil an saothar, i d'fhocail féin. Feictear sa chatalóg é agus nuair a osclaíonn imreoirí an t-eispéireas."
+          }
+        }
+      }
+    },
+    "When a player has found everything" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nuair a bhíonn gach rud aimsithe ag imreoir"
+          }
+        }
+      }
+    },
+    "When it appears" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nuair a thagann sé i radharc"
+          }
+        }
+      }
+    },
+    "When someone comes near" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nuair a thagann duine gar dó"
+          }
+        }
+      }
+    },
+    "When someone walks away" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nuair a shiúlann duine uaidh"
+          }
+        }
+      }
+    },
+    "When tapped" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nuair a thapáiltear é"
+          }
+        }
+      }
+    },
+    "Why this option?" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cén fáth an rogha seo?"
+          }
+        }
+      }
+    },
+    "Width" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Leithead"
+          }
+        }
+      }
+    },
+    "Within %@ m" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Laistigh de %@ m"
+          }
+        }
+      }
+    },
+    "Year" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bliain"
+          }
+        }
+      }
+    },
+    "You found everything!" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "D'aimsigh tú gach rud!"
+          }
+        }
+      }
+    },
+    "You'll place %@ at the crosshair, as with Add from Files." : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cuirfidh tú %@ ag an gcrosghrua, díreach mar a dhéantar le Cuir leis ó Chomhaid."
+          }
+        }
+      }
+    },
+    "You'll see and hear it in Preview as player. To start it on a tap or when someone comes near instead, turn off Play automatically and add a behaviour." : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Feicfidh agus cloisfidh tú é i Réamhamharc mar imreoir. Chun é a thosú le tapáil nó nuair a thagann duine i ngar dó ina ionad sin, múch Seinn go huathoibríoch agus cuir iompar leis."
+          }
+        }
+      }
+    },
+    "Your name" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "D'ainm"
+          }
+        }
+      }
+    },
+    "at %lld o'clock" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ag a %lld a chlog"
+          }
+        }
+      }
+    },
+    "https://… link to the uploaded .arhunt file" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "https://… nasc chuig an gcomhad .arhunt uaslódáilte"
+          }
+        }
+      }
+    },
+    "mm" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "mm"
+          }
+        }
+      }
+    },
+    "· %@" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "· %@"
+          }
+        }
+      }
+    },
+    "“%@” couldn't be shown." : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Níorbh fhéidir “%@” a thaispeáint."
+          }
+        }
+      }
+    },
+    "“%@” couldn't be shown: %@" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Níorbh fhéidir “%1$@” a thaispeáint: %2$@"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

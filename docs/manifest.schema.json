@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/Fiavaion/AlikaR/docs/manifest.schema.json",
-  "title": "Cuardach .arhunt manifest, schema version 1",
+  "title": "Fís .arhunt manifest, schema version 1",
   "description": "manifest.json at the root of a .arhunt bundle. Readers must preserve keys they do not understand (additionalProperties is open everywhere), and treat unknown enum values as 'not supported by this version', not as errors.",
   "type": "object",
   "required": ["schemaVersion", "id", "elements"],
@@ -63,6 +63,7 @@
             "loop": { "type": "boolean" },
             "speed": { "type": "number" },
             "muted": { "type": "boolean" },
+            "autoplay": { "type": "boolean", "description": "Start the element's own media (animation clip, video or sound) when it appears. Default false." },
             "chromaKey": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
             "chromaTolerance": { "type": "number" },
             "audioFalloffM": { "type": "number" }
