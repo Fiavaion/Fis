@@ -11,3 +11,4 @@ DerivedData/
 # Claude Code worktrees and scratch output
 .claude/
 .scratch/
+CLAUDE.local.md
