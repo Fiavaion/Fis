@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/Fiavaion/AlikaR/docs/manifest.schema.json",
+  "$id": "https://github.com/Fiavaion/Fis/docs/manifest.schema.json",
   "title": "Fís .arhunt manifest, schema version 1",
   "description": "manifest.json at the root of a .arhunt bundle. Readers must preserve keys they do not understand (additionalProperties is open everywhere), and treat unknown enum values as 'not supported by this version', not as errors.",
   "type": "object",

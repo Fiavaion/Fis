@@ -1,4 +1,4 @@
-# AlikaR — Fís
+# Fís
 
 **Fís** (Irish, "vision") is a free, open-source iPhone and iPad app for making and exploring augmented-reality work without writing code. Students place 3D models, video, images, sound and text in the real world, pin them to places, give them simple behaviours, and share the result as a single file that anyone with the app can open, offline, with no account and no server.
 
