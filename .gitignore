@@ -12,3 +12,14 @@ DerivedData/
 .claude/
 .scratch/
 CLAUDE.local.md
+
+# Environment files, OS files, logs and build output (repository audit, 5 December 2026)
+.env
+.env.local
+.env.*.local
+Thumbs.db
+desktop.ini
+*.log
+__pycache__/
+*.py[cod]
+.venv/
