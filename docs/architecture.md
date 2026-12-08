@@ -47,7 +47,7 @@ The log stays on the device; the app collects and sends nothing. Coordinates and
 
 ## Testing
 
-`swift test` runs 71 XCTest cases on macOS or Linux:
+`swift test` runs 76 XCTest cases on macOS or Linux:
 
 - **Model:** the PRD's example manifest decodes; unknown keys and enum values round-trip byte-stably; Euler/quaternion conversion; time windows.
 - **Bundles:** pack/unpack round trip; deflated, Finder-wrapped zips made by Python's `zipfile`; zip slip; size limits; corruption detection; CRC-32; manifest error messages; read-only newer schemas.
@@ -55,13 +55,14 @@ The log stays on the device; the app collects and sends nothing. Coordinates and
 - **Anchor resolver:** priority walk and silent upgrade, fallback when an anchor is lost, map choice, map switching, the 30-second relocalisation hint, GPS plane fallback, session-mode choice.
 - **Geo, assets, validator, Studio:** distances and bearings; GLB inspection; import warnings; validation codes; catalogue HTML escaping; licence restrictions; marker patterns; briefs.
 - **Sample:** `Samples/courtyard-hunt.arhunt` validates, and its marker PNGs (drawn by the Python port of `MarkerPattern`) decode to exactly the Swift pattern.
+- **Starter content:** every bundled model is CC0 or CC-BY 4.0 with a creator and source link, and is a GLB the importer takes without warnings; each template starts a new experience (fresh id, nothing overwritten) that validates clean; the treasure hunt plays to completion through the behaviour engine.
 
 The iOS layers can only be compiled with the iOS SDK. On Linux their sources are syntax-checked: inactive `#if` blocks are still parsed.
 
 `xcodebuild test` on an iOS Simulator runs two more suites, neither of which needs a camera:
 
-- **Asset tests (26, app-hosted):** real files through `ImportPipeline` and `EntityFactory`: every media type, EXIF stripping, downscaling, blocked formats, both sample bundles, animated GLB conversion (clip length within 6 % of the source, same triangles and bounds, choosing another clip), autoplay and its switches, image shrinking at export, the report link. They read personal test media from `~/Desktop/Fis Demo` and skip what is absent.
-- **UI tests (6):** library, creating, deleting with confirmation, remixing, the scene list with its spaces, the export panel.
+- **Asset tests (31, app-hosted):** real files through `ImportPipeline` and `EntityFactory`: every media type, EXIF stripping, downscaling, blocked formats, both sample bundles, animated GLB conversion (clip length within 6 % of the source, same triangles and bounds, choosing another clip), autoplay and its switches, image shrinking at export, the report link. They read personal test media from `~/Desktop/Fis Demo` and skip what is absent. The starter content tests read only what ships in the app, so they never skip: each starter model imports without warnings and comes out at its stated real size (the fox keeps its animation), and every element and variant of every template builds.
+- **UI tests (8):** library, creating, deleting with confirmation, remixing, the scene list with its spaces, the export panel, starting from a template, and adding a starter model up to its import review (with screenshots kept in the test results).
 
 ## PRD traceability
 
@@ -95,6 +96,9 @@ The iOS layers can only be compiled with the iOS SDK. On Linux their sources are
 
 ## Known gaps
 
+- **Starter models and templates on a device.** Imported, rendered offscreen and measured in the Simulator; placing them, the template markers and the hunt in AR have not been seen on a device.
+- **Import preview in the Simulator.** The turning preview in the import review shows black in the Simulator (screenshots from XCUITest and `simctl` alike), although the same models render offscreen through the same loader. Check it on a device before treating it as a bug.
+- **Template text** (titles, summaries, clues, statements) is English only: it is data in `catalogue.json` and the templates, not string-catalogue keys.
 - **Converted GLBs on a device.** Conversion is tested in the Simulator, including a rendered frame of each test model mid-animation. SceneKit's exporter can differ between OS versions, so the first animated GLB imported on each new iOS release is worth a look. Materials come through SceneKit's conversion and can differ slightly from the static GLB loader's.
 - **Irish.** Every string in the catalogue has an Irish translation, all marked "needs review": they were machine-drafted and want a fluent reader. Import warnings, validator messages and marker-sheet text come from `FisCore` and are English only.
 - **Accessibility (P11).** Labels, announcements, large targets and Reduce Motion are in; a VoiceOver walk-through on a device has not been done.

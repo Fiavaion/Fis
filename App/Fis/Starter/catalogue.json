@@ -1,0 +1,301 @@
+{
+  "version": 1,
+  "models": [
+    {
+      "id": "pocket-watch",
+      "name": "Pocket watch",
+      "category": "hunt",
+      "file": "Models/pocket-watch.glb",
+      "thumbnail": "Models/pocket-watch.png",
+      "animated": false,
+      "sizeM": [
+        0.062,
+        0.014,
+        0.08
+      ],
+      "altText": "A brass pocket watch with a white face, about 8 centimetres across.",
+      "credit": {
+        "creator": "Tal Swicegood",
+        "source": "Poly Haven, Vintage Pocket Watch (packed as GLB)",
+        "licence": "CC0-1.0",
+        "url": "https://polyhaven.com/a/vintage_pocket_watch",
+        "notes": "Licence: https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+    },
+    {
+      "id": "rubber-duck",
+      "name": "Rubber duck",
+      "category": "hunt",
+      "file": "Models/rubber-duck.glb",
+      "thumbnail": "Models/rubber-duck.png",
+      "animated": false,
+      "sizeM": [
+        0.214,
+        0.3,
+        0.286
+      ],
+      "altText": "A yellow rubber duck with an orange beak, about 30 centimetres long.",
+      "credit": {
+        "creator": "Plat251",
+        "source": "Poly Haven, Rubber Duck Toy (packed as GLB); removed KHR_materials_ior, KHR_materials_specular, which the app does not draw",
+        "licence": "CC0-1.0",
+        "url": "https://polyhaven.com/a/rubber_duck_toy",
+        "notes": "Licence: https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+    },
+    {
+      "id": "apple",
+      "name": "Apple",
+      "category": "hunt",
+      "file": "Models/apple.glb",
+      "thumbnail": "Models/apple.png",
+      "animated": false,
+      "sizeM": [
+        0.098,
+        0.096,
+        0.085
+      ],
+      "altText": "A red and yellow apple, life size.",
+      "credit": {
+        "creator": "Oliver Harries",
+        "source": "Poly Haven, Food Apple 01 (packed as GLB)",
+        "licence": "CC0-1.0",
+        "url": "https://polyhaven.com/a/food_apple_01",
+        "notes": "Licence: https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+    },
+    {
+      "id": "lantern",
+      "name": "Wooden lantern",
+      "category": "hunt",
+      "file": "Models/lantern.glb",
+      "thumbnail": "Models/lantern.png",
+      "animated": false,
+      "sizeM": [
+        0.221,
+        0.235,
+        0.53
+      ],
+      "altText": "A wooden lantern with glass panes and a carry handle, about half a metre tall.",
+      "credit": {
+        "creator": "James Ray Cock",
+        "source": "Poly Haven, Wooden Lantern 01 (packed as GLB)",
+        "licence": "CC0-1.0",
+        "url": "https://polyhaven.com/a/wooden_lantern_01",
+        "notes": "Licence: https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+    },
+    {
+      "id": "crate",
+      "name": "Wooden crate",
+      "category": "hunt",
+      "file": "Models/crate.glb",
+      "thumbnail": "Models/crate.png",
+      "animated": false,
+      "sizeM": [
+        0.825,
+        0.409,
+        0.35
+      ],
+      "altText": "A worn wooden chest with metal handles, about 80 centimetres long.",
+      "credit": {
+        "creator": "James Ray Cock",
+        "source": "Poly Haven, Wooden Crate 01 (packed as GLB)",
+        "licence": "CC0-1.0",
+        "url": "https://polyhaven.com/a/wooden_crate_01",
+        "notes": "Licence: https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+    },
+    {
+      "id": "marble-bust",
+      "name": "Marble bust",
+      "category": "art",
+      "file": "Models/marble-bust.glb",
+      "thumbnail": "Models/marble-bust.png",
+      "animated": false,
+      "sizeM": [
+        0.272,
+        0.3,
+        0.515
+      ],
+      "altText": "A white marble bust of a man, about half a metre tall.",
+      "credit": {
+        "creator": "Rico Cilliers",
+        "source": "Poly Haven, Marble Bust 01 (packed as GLB)",
+        "licence": "CC0-1.0",
+        "url": "https://polyhaven.com/a/marble_bust_01",
+        "notes": "Licence: https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+    },
+    {
+      "id": "bronze-whale",
+      "name": "Bronze whale",
+      "category": "art",
+      "file": "Models/bronze-whale.glb",
+      "thumbnail": "Models/bronze-whale.png",
+      "animated": false,
+      "sizeM": [
+        0.932,
+        1.366,
+        1.073
+      ],
+      "altText": "A bronze statue of a whale diving, its tail raised, on a base, about 1.4 metres tall.",
+      "credit": {
+        "creator": "Tina",
+        "source": "Poly Haven, Bronze Whale Statue (packed as GLB); removed KHR_materials_specular, which the app does not draw",
+        "licence": "CC0-1.0",
+        "url": "https://polyhaven.com/a/bronze_whale_statue",
+        "notes": "Licence: https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+    },
+    {
+      "id": "horse-statue",
+      "name": "Horse statue",
+      "category": "art",
+      "file": "Models/horse-statue.glb",
+      "thumbnail": "Models/horse-statue.png",
+      "animated": false,
+      "sizeM": [
+        0.164,
+        0.108,
+        0.22
+      ],
+      "altText": "A small white statue of a rearing horse on a round base, about 22 centimetres long.",
+      "credit": {
+        "creator": "Rico Cilliers",
+        "source": "Poly Haven, Horse Statue 01 (packed as GLB)",
+        "licence": "CC0-1.0",
+        "url": "https://polyhaven.com/a/horse_statue_01",
+        "notes": "Licence: https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+    },
+    {
+      "id": "ceramic-vase",
+      "name": "Ceramic vase",
+      "category": "art",
+      "file": "Models/ceramic-vase.glb",
+      "thumbnail": "Models/ceramic-vase.png",
+      "animated": false,
+      "sizeM": [
+        0.205,
+        0.206,
+        0.401
+      ],
+      "altText": "A tall glazed ceramic vase, about 40 centimetres high.",
+      "credit": {
+        "creator": "James Ray Cock",
+        "source": "Poly Haven, Ceramic Vase 01 (packed as GLB)",
+        "licence": "CC0-1.0",
+        "url": "https://polyhaven.com/a/ceramic_vase_01",
+        "notes": "Licence: https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+    },
+    {
+      "id": "lounge-chair",
+      "name": "Lounge chair",
+      "category": "product",
+      "file": "Models/lounge-chair.glb",
+      "thumbnail": "Models/lounge-chair.png",
+      "animated": false,
+      "sizeM": [
+        1.009,
+        1.19,
+        1.169
+      ],
+      "altText": "A mid-century lounge chair in wood and leather, at its real size.",
+      "credit": {
+        "creator": "Kuutti Siitonen",
+        "source": "Poly Haven, Mid Century Lounge Chair (packed as GLB)",
+        "licence": "CC0-1.0",
+        "url": "https://polyhaven.com/a/mid_century_lounge_chair",
+        "notes": "Licence: https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+    },
+    {
+      "id": "painted-chair",
+      "name": "Painted chair",
+      "category": "product",
+      "file": "Models/painted-chair.glb",
+      "thumbnail": "Models/painted-chair.png",
+      "animated": false,
+      "sizeM": [
+        0.432,
+        0.54,
+        0.956
+      ],
+      "altText": "A simple painted wooden chair, at its real size.",
+      "credit": {
+        "creator": "Kuutti Siitonen",
+        "source": "Poly Haven, Painted Wooden Chair 01 (packed as GLB)",
+        "licence": "CC0-1.0",
+        "url": "https://polyhaven.com/a/painted_wooden_chair_01",
+        "notes": "Licence: https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+    },
+    {
+      "id": "video-camera",
+      "name": "Video camera",
+      "category": "product",
+      "file": "Models/video-camera.glb",
+      "thumbnail": "Models/video-camera.png",
+      "animated": false,
+      "sizeM": [
+        0.071,
+        0.133,
+        0.145
+      ],
+      "altText": "A vintage handheld video camera, about 15 centimetres long.",
+      "credit": {
+        "creator": "James Ray Cock, Jenelle van Heerden",
+        "source": "Poly Haven, Vintage Video Camera (packed as GLB)",
+        "licence": "CC0-1.0",
+        "url": "https://polyhaven.com/a/vintage_video_camera",
+        "notes": "Licence: https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+    },
+    {
+      "id": "fox",
+      "name": "Fox",
+      "category": "animated",
+      "file": "Models/fox.glb",
+      "thumbnail": "Models/fox.png",
+      "animated": true,
+      "sizeM": [
+        0.076,
+        0.237,
+        0.464
+      ],
+      "altText": "A low-poly orange fox that walks on the spot, about 45 centimetres long.",
+      "credit": {
+        "creator": "PixelMannen; tomkranis; @AsoboStudio and @scurest",
+        "source": "Khronos glTF-Sample-Assets, Fox. © 2014 PixelMannen (model, CC0-1.0); © 2014 tomkranis (rigging & animation, CC-BY-4.0); © 2017 @AsoboStudio and @scurest (conversion to gltf, CC-BY-4.0). Changed: scaled to its real size; on import, Fís keeps one of its three animations.",
+        "licence": "CC-BY-4.0",
+        "url": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/Fox",
+        "notes": "Licences: https://creativecommons.org/licenses/by/4.0/legalcode, https://creativecommons.org/publicdomain/zero/1.0/legalcode"
+      }
+    }
+  ],
+  "templates": [
+    {
+      "id": "treasure-hunt",
+      "title": "Treasure Hunt",
+      "summary": "Three printed markers, things to find, clues that lead on.",
+      "systemImage": "map",
+      "file": "Templates/treasure-hunt.arhunt"
+    },
+    {
+      "id": "art-installation",
+      "title": "Art Installation",
+      "summary": "A sculpture, video, image and sound, with a statement for slow lookers.",
+      "systemImage": "photo.artframe",
+      "file": "Templates/art-installation.arhunt"
+    },
+    {
+      "id": "product-true-scale",
+      "title": "Product at True Scale",
+      "summary": "Products locked at their real size, with iterations to compare.",
+      "systemImage": "ruler",
+      "file": "Templates/product-true-scale.arhunt"
+    }
+  ]
+}

@@ -40,6 +40,12 @@ targets:
     platform: iOS
     sources:
       - path: Fis
+        excludes: ["Starter"]
+      # Starter models and templates (Samples/make_starter_content.py), copied
+      # as one folder so their relative paths survive.
+      - path: Fis/Starter
+        type: folder
+        buildPhase: resources
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: ie.ncad.fis

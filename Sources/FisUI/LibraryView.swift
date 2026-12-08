@@ -225,6 +225,24 @@ struct LibraryView: View {
                 }
             } header: { Text("My experiences") }
 
+            if let templates = StarterContent.catalogue?.templates, !templates.isEmpty {
+                Section {
+                    ForEach(templates) { t in
+                        Button { start(t) } label: {
+                            Label {
+                                VStack(alignment: .leading, spacing: 2) {
+                                    // Colours, not .primary/.secondary, which a button tints.
+                                    Text(t.title).font(.headline).foregroundStyle(Color(.label))
+                                    Text(t.summary).font(.subheadline).foregroundStyle(Color(.secondaryLabel))
+                                }
+                            } icon: { Image(systemName: t.systemImage) }
+                        }
+                    }
+                } header: { Text("Start from a template") } footer: {
+                    Text("A copy goes into My experiences for you to change. Print its markers from Share and export.")
+                }
+            }
+
             Section {
                 if store.opened.isEmpty {
                     Text("Experiences you open from AirDrop, Files, a link or a QR code appear here.")
@@ -298,6 +316,10 @@ struct LibraryView: View {
         .alert("Something went wrong", isPresented: Binding(get: { error != nil }, set: { if !$0 { error = nil } })) {
             Button("OK", role: .cancel) {}
         } message: { Text(error ?? "") }
+    }
+
+    private func start(_ t: StarterCatalogue.Template) {
+        do { path.append(.author(try store.create(fromTemplate: t, author: authorName).folder)) } catch { self.error = readableMessage(error) }
     }
 
     private func row(_ b: ExperienceBundle, authoring: Bool) -> some View {

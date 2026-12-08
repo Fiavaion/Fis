@@ -1,31 +1,31 @@
 # Current Status
 
-**Last updated:** 2026-12-04 — app renamed to Fís, repo renamed, project bootstrapped
-**Phase / focus:** Device install + Test 3, then merge to `main` and TestFlight
-**Build:** ✅ package and iOS app build; signed device build succeeded (not installed)
-**Last gate:** `swift test` + `xcodebuild … -only-testing:FisAssetTests test` | 96a43a5 | 72/72 package, 27/27 asset (0 skipped). UI tests 6/6 on the pre-commit tree of the same change. Commits after 96a43a5 touch docs only.
+**Last updated:** 2026-12-08: starter models and templates added, verified in the Simulator
+**Phase / focus:** Merge to `main` and TestFlight. Device checks are owed (owner chose Simulator-only testing for now).
+**Build:** ✅ package and iOS app build; Simulator suites green
+**Last gate:** `swift test` + `xcodebuild … test` (iOS Simulator, asset + UI) | tree of the starter-content commit (on d95bac9) | 76/76 package, 31/31 asset, 8/8 UI, 0 skipped. Run after the fresh-context review's fixes.
 
 ## What works right now
 - [x] Package (FisCore, CLI) builds and passes on macOS; CI runs it on Linux.
 - [x] App builds for Simulator and device as Fís (`ie.ncad.fis`); asset and UI tests pass in the Simulator.
-- [x] Sample bundles validate; studio demo regenerated with the Fís name.
-- [ ] December build (GLB animation conversion, import previews, report link, rename) **not yet seen on a device**.
-- [ ] Animated GLB → USDZ conversion verified in the Simulator only.
+- [x] Starter models: 13 CC0/CC-BY models import without warnings at their real size and render offscreen; the fox keeps its animation.
+- [x] Templates: treasure hunt, art installation, product at true scale validate clean, open as new experiences, and every element builds; the hunt plays to completion in the behaviour engine.
+- [ ] Nothing since the December build has been **seen on a device**: AR placement, markers and playback cannot run in the Simulator.
 
 ## What's broken
-- Nothing known. Device behaviour of the December build is unverified, not known-broken.
+- Import review preview draws black in the Simulator (pre-existing December feature). Offscreen renders of the same models are fine; check on a device before calling it a bug.
 
 ## Next 3 tasks (in order)
-1. Install the build on iPhone 14 and iPad Pro (needs both connected and unlocked; ~5 min), then run Test 3 (N1–N21) and fix findings.
-2. Add an XCUITest for the non-AR part of the Success Metric path: create → add model → save → export → reopen.
-3. Open a PR from the feature branch into `main`; after merge, prepare TestFlight (App Store Connect record, privacy answers, build upload).
+1. Open a PR from the feature branch into `main` (owner merges).
+2. TestFlight: App Store Connect record for `ie.ncad.fis`, privacy answers, upload a build.
+3. When devices are to hand: install, run Test 3, then the starter content and template checks in notes/TODOs.md ("Owed on devices").
 
 ## Blockers
-- Devices must be connected to the Mac for install (user action).
-- TestFlight needs App Store Connect access and an app record for `ie.ncad.fis` (user action).
+- TestFlight needs App Store Connect access and an app record for `ie.ncad.fis` (owner action).
+- Device checks need the iPhone and iPad connected and unlocked (owner action).
 
 ## Reference links
 - Success metric / scope: @CLAUDE.md
 - Tasks: @notes/TODOs.md · Lessons: @notes/lessons.md · Debt: @TECHNICAL_DEBT.md
-- Decisions: `docs/adr/` · Session log: `docs/sessions/2026-12-04-rename-and-bootstrap.md`
+- Decisions: `docs/adr/` (ADR-002: bundled starter content) · Session logs: `docs/sessions/`
 - Known gaps: `docs/architecture.md`

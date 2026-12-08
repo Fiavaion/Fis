@@ -22,6 +22,14 @@ final class FisUITests: XCTestCase {
         XCTAssertTrue(app.navigationBars["Fís"].waitForExistence(timeout: 15))
     }
 
+    /// Kept with the test results, so a reviewer can see the screen.
+    private func snapshot(_ name: String) {
+        let a = XCTAttachment(screenshot: app.screenshot())
+        a.name = name
+        a.lifetime = .keepAlways
+        add(a)
+    }
+
     private func createExperience(titled title: String) {
         app.buttons["New experience"].tap()
         let alert = app.alerts["New experience"]
@@ -83,6 +91,43 @@ final class FisUITests: XCTestCase {
         XCTAssertTrue(app.buttons["Done"].waitForExistence(timeout: 20), "author screen did not open")
         app.buttons["Share and export"].tap()
         XCTAssertTrue(app.buttons["Prepare the experience file"].waitForExistence(timeout: 5))
+    }
+
+    func testStartFromTemplateMakesAnEditableCopy() {
+        launch()
+        let template = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Treasure Hunt'")).firstMatch
+        XCTAssertTrue(template.waitForExistence(timeout: 5), "no template list in the library")
+        snapshot("Library with templates")
+        template.tap()
+        let back = app.buttons["Done"]
+        XCTAssertTrue(back.waitForExistence(timeout: 20), "author screen did not open")
+        back.tap()
+        // The copy is in My experiences, and the template is still offered.
+        XCTAssertTrue(app.navigationBars["Fís"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["Make your first experience"].exists, "no copy in My experiences")
+        XCTAssertEqual(app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Treasure Hunt'")).count, 2)
+    }
+
+    /// The simulator has no AR, so the model can't be placed; reaching the
+    /// review with its name filled in is the check, then it is discarded.
+    func testStarterModelOpensImportReview() {
+        launch()
+        createExperience(titled: "Starter")
+        XCTAssertTrue(app.buttons["Done"].waitForExistence(timeout: 20), "author screen did not open")
+        app.buttons["Add element"].tap()
+        let menuItem = app.buttons["Starter models"]
+        XCTAssertTrue(menuItem.waitForExistence(timeout: 5))
+        menuItem.tap()
+        let watch = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Pocket watch'")).firstMatch
+        XCTAssertTrue(watch.waitForExistence(timeout: 5), "starter model list did not open")
+        snapshot("Starter models")
+        watch.tap()
+        XCTAssertTrue(app.buttons["Place at the crosshair"].waitForExistence(timeout: 20), "import review did not open")
+        XCTAssertEqual(app.textFields["Name"].value as? String, "Pocket watch")
+        snapshot("Import review of a starter model")
+        XCTAssertFalse(app.staticTexts["Before you place it"].exists, "a starter model should import without warnings")
+        app.buttons["Discard"].tap()
+        XCTAssertFalse(app.buttons["Place at the crosshair"].waitForExistence(timeout: 3))
     }
 
     func testSeededBundleAppearsAndCanBeRemixed() {

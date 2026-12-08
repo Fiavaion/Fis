@@ -8,12 +8,12 @@ It replaces Adobe Aero (discontinued December 2025) for NCAD's Fine Art Media, P
 
 | Part | What it is | Status |
 | --- | --- | --- |
-| `Sources/FisCore` | The whole non-UI app: manifest model, `.arhunt` bundle reader/writer, validator, behaviour engine, tiered anchor resolver, geo maths, asset inspection, Studio features | Builds on macOS, iOS and Linux; 71 unit tests |
+| `Sources/FisCore` | The whole non-UI app: manifest model, `.arhunt` bundle reader/writer, validator, behaviour engine, tiered anchor resolver, geo maths, asset inspection, Studio features | Builds on macOS, iOS and Linux; 76 unit tests |
 | `Sources/fis` | Command-line companion: validate, inspect, pack, unpack, catalogue, marker sheets, QR links | Builds and runs on macOS and Linux |
-| `Sources/FisAR` | ARKit/RealityKit layer: sessions, world maps, geo and image anchors, entity loading, import and GLB conversion, behaviour runtime, markers, documentation capture | iOS only; builds and runs on device; 26 app-hosted tests in the Simulator |
-| `Sources/FisUI` | SwiftUI screens: library, author mode, player mode, panels, briefs | iOS only; builds and runs on device; 6 UI tests |
-| `App/` | Thin iOS app target (XcodeGen), Info.plist, privacy manifest, English/Irish strings, icon, tests | Generate with XcodeGen |
-| `Samples/` | `courtyard-hunt.arhunt` and `studio-demo.arhunt`, demo bundles using every feature, and the scripts that build them | Validate clean |
+| `Sources/FisAR` | ARKit/RealityKit layer: sessions, world maps, geo and image anchors, entity loading, import and GLB conversion, behaviour runtime, markers, documentation capture | iOS only; builds and runs on device; 31 app-hosted tests in the Simulator |
+| `Sources/FisUI` | SwiftUI screens: library, author mode, player mode, panels, briefs | iOS only; builds and runs on device; 8 UI tests |
+| `App/` | Thin iOS app target (XcodeGen), Info.plist, privacy manifest, English/Irish strings, icon, starter models and templates (`App/Fis/Starter`), tests | Generate with XcodeGen |
+| `Samples/` | `courtyard-hunt.arhunt` and `studio-demo.arhunt`, demo bundles using every feature, and the scripts that build them and the starter content | Validate clean |
 | `docs/` | Architecture, bundle format and JSON Schema, Studio features and teaching notes, studio briefs, data protection | |
 
 ## Beyond Aero: the Studio features
@@ -31,13 +31,22 @@ On top of the PRD's MVP, Fís adds features aimed at how art and design students
 - **Remix**: copy someone's shared experience into your own library to take it apart.
 - **Studio briefs**: nine project prompts tied to the features, with reflection questions and references ([docs/briefs.md](docs/briefs.md)).
 
+## Starter models and templates
+
+The app comes with things to try before you have files of your own (see [ADR-002](docs/adr/ADR-002-bundled-starter-content.md)):
+
+- **Starter models** (author mode, Add > Starter models): 13 models for hunts, art, products at real size, and an animated fox. All are CC0 or CC-BY 4.0, from [Poly Haven](https://polyhaven.com) and the [Khronos glTF samples](https://github.com/KhronosGroup/glTF-Sample-Assets). A placed model carries its maker's credit. Full list: [App/Fis/Starter/CREDITS.md](App/Fis/Starter/CREDITS.md).
+- **Templates** (library, Start from a template): a three-marker treasure hunt with clues that lead on, an art installation with sculpture, video, image, sound and a statement for slow lookers, and a chair and camera locked at their real size with two iterations to compare. Each opens as your own copy to change; print its markers from Share and export.
+
+`python3 -I Samples/make_starter_content.py` rebuilds them from the sources, checking every model against a pinned SHA-256.
+
 ## Build and test
 
 ### Core and command line (any Mac or Linux machine with Swift 6)
 
 ```sh
 swift build
-swift test                                  # 71 tests
+swift test                                  # 76 tests
 swift run fis validate Samples/courtyard-hunt.arhunt
 swift run fis inspect Samples/courtyard-hunt.arhunt
 swift run fis catalogue Samples/courtyard-hunt.arhunt -o catalogue.html
@@ -87,4 +96,4 @@ Fís is a general creative tool, rated 4+, for students, lecturers and anyone op
 
 ## Licence
 
-MIT (proposed in the PRD; see [LICENSE](LICENSE)). The app is called Fís (bundle identifier `ie.ncad.fis`); it was called Cuardach until December 2026.
+MIT (proposed in the PRD; see [LICENSE](LICENSE)). The starter models keep their own licences, CC0 or CC-BY 4.0, listed with their credits in [App/Fis/Starter/CREDITS.md](App/Fis/Starter/CREDITS.md). The app is called Fís (bundle identifier `ie.ncad.fis`); it was called Cuardach until December 2026.
