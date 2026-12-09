@@ -3,7 +3,7 @@
 **Last updated:** 2026-12-09: identifiers moved to Fiavaion (`com.fiavaion.fis`, ADR-003); PR #1 open, Linux CI green
 **Phase / focus:** Merge to `main` and TestFlight. Device checks are owed (owner chose Simulator-only testing for now).
 **Build:** ✅ package and iOS app build; Simulator suites green
-**Last gate:** `swift test` + `xcodebuild … test` (iOS Simulator, asset + UI) | tree of the ADR-003 identifier commit | 76/76 package, 31/31 asset, 8/8 UI, 0 skipped
+**Last gate:** `swift test` + `xcodebuild … test` (iOS Simulator, asset + UI) | tree of the share-path UI test commit | 76/76 package, 31/31 asset, 9/9 UI, 0 skipped
 
 ## What works right now
 - [x] Package (FisCore, CLI) builds and passes on macOS and in Linux CI (CI had been red since 2026-10-20 on an unguarded `import os`; fixed 2026-12-09).

@@ -62,7 +62,7 @@ The iOS layers can only be compiled with the iOS SDK. On Linux their sources are
 `xcodebuild test` on an iOS Simulator runs two more suites, neither of which needs a camera:
 
 - **Asset tests (31, app-hosted):** real files through `ImportPipeline` and `EntityFactory`: every media type, EXIF stripping, downscaling, blocked formats, both sample bundles, animated GLB conversion (clip length within 6 % of the source, same triangles and bounds, choosing another clip), autoplay and its switches, image shrinking at export, the report link. They read personal test media from `~/Desktop/Fis Demo` and skip what is absent. The starter content tests read only what ships in the app, so they never skip: each starter model imports without warnings and comes out at its stated real size (the fox keeps its animation), and every element and variant of every template builds.
-- **UI tests (8):** library, creating, deleting with confirmation, remixing, the scene list with its spaces, the export panel, starting from a template, and adding a starter model up to its import review (with screenshots kept in the test results).
+- **UI tests (9):** library, creating, deleting with confirmation, remixing, the scene list with its spaces, the export panel, starting from a template, adding a starter model up to its import review, and the share path: a template exported as a `.arhunt`, saved to Files, and opened from Files in the player with all its elements (with screenshots kept in the test results).
 
 ## PRD traceability
 

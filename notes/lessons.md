@@ -54,3 +54,15 @@ Captured as they happen. Inline tag at the point of insight: `LESSON-{ARCH|BUG|P
 **Root cause:** `GLBInspector` reads accessor min/max, which are in mesh space, not scene space.
 **Fix:** Converted GLBs are measured with RealityKit after conversion. Treat the inspector's `boundingSize` as approximate for static GLBs with node transforms.
 **Impact:** med
+
+#### LESSON-TEST-003: Wait for a sheet to go, not for it to exist
+**Problem:** A UI test "passed" its check that a sheet had closed while the sheet was still on screen, and swipe-to-dismiss failed some runs.
+**Root cause:** `XCTAssertFalse(x.waitForExistence(...))` returns at once while the element still exists. A swipe that lands while the share sheet is still animating away is ignored.
+**Fix:** Use `waitForNonExistence(timeout:)`; dismiss by dragging from the sheet's bar to the bottom of the screen, again if the first drag was ignored. Run a new UI test three times before trusting it.
+**Impact:** med
+
+#### LESSON-IMPORT-002: Two apps declaring one extension grey out files in the picker
+**Problem:** After the bundle ID change, the new app's "Open a file" picker showed the exported `.arhunt` greyed out in a Simulator that still had the old build.
+**Root cause:** The old build exported `.arhunt` under `ie.ncad.arhunt`; the system gave the extension that type, which the picker's `com.fiavaion.arhunt` filter did not match.
+**Fix:** The picker also accepts `UTType(filenameExtension: "arhunt")`. Delete old builds from devices after moving experiences across (ADR-003).
+**Impact:** high (would have hit the owner's own devices)

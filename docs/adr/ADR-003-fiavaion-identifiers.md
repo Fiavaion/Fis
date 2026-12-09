@@ -31,7 +31,10 @@ to change them.
   if NCAD and Fiavaion part ways.
 - ❌ Test builds already on devices are a separate app from the new one. Experiences in them
   have to be exported as `.arhunt` files and opened in the new app, and the old app then
-  deleted, so that two apps do not claim `.arhunt`.
+  deleted. While an old build is installed it can own the `.arhunt` extension, so "Open in"
+  from Files may go to it, and the new app's file picker greyed the files out. The picker
+  therefore also accepts whatever type the system gives the extension (found by the UI test
+  that reopens an exported file, 2026-12-09).
 - ❌ Log searches use `subsystem:com.fiavaion.fis`.
 
 ## Alternatives considered

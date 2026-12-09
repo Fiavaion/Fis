@@ -11,7 +11,7 @@ It replaces Adobe Aero (discontinued December 2025) for NCAD's Fine Art Media, P
 | `Sources/FisCore` | The whole non-UI app: manifest model, `.arhunt` bundle reader/writer, validator, behaviour engine, tiered anchor resolver, geo maths, asset inspection, Studio features | Builds on macOS, iOS and Linux; 76 unit tests |
 | `Sources/fis` | Command-line companion: validate, inspect, pack, unpack, catalogue, marker sheets, QR links | Builds and runs on macOS and Linux |
 | `Sources/FisAR` | ARKit/RealityKit layer: sessions, world maps, geo and image anchors, entity loading, import and GLB conversion, behaviour runtime, markers, documentation capture | iOS only; builds and runs on device; 31 app-hosted tests in the Simulator |
-| `Sources/FisUI` | SwiftUI screens: library, author mode, player mode, panels, briefs | iOS only; builds and runs on device; 8 UI tests |
+| `Sources/FisUI` | SwiftUI screens: library, author mode, player mode, panels, briefs | iOS only; builds and runs on device; 9 UI tests |
 | `App/` | Thin iOS app target (XcodeGen), Info.plist, privacy manifest, English/Irish strings, icon, starter models and templates (`App/Fis/Starter`), tests | Generate with XcodeGen |
 | `Samples/` | `courtyard-hunt.arhunt` and `studio-demo.arhunt`, demo bundles using every feature, and the scripts that build them and the starter content | Validate clean |
 | `docs/` | Architecture, bundle format and JSON Schema, Studio features and teaching notes, studio briefs, data protection | |

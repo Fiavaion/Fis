@@ -5,7 +5,7 @@ Single source of truth for tasks. Inline tag: `TODO[cl]:`. `/end` syncs this fil
 ## Backlog
 
 ### This phase (scope freeze)
-- [ ] XCUITest for the non-AR Success Metric path: create experience → add a model → save → export → reopen the exported file. (Placing needs AR, so in the Simulator this stops at the import review.)
+- [x] XCUITest for the non-AR Success Metric path (2026-12-09, `testExportedFileReopensFromFiles`): a template stands in for placing by hand (placing needs AR); export → save to Files → open from Files → the player has all 7 elements.
 - [x] Open a PR from the feature branch into `main` (PR #1, 2026-12-09; user merges).
 - [ ] TestFlight: App Store Connect record for `com.fiavaion.fis`, privacy answers, upload a build.
 - [ ] Irish: a fluent reader to check "do Fís" vs "do Fhís", and the `needs_review` strings generally (10 more added 2026-12-08 for the starter content).
