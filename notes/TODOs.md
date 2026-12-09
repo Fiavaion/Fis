@@ -6,7 +6,7 @@ Single source of truth for tasks. Inline tag: `TODO[cl]:`. `/end` syncs this fil
 
 ### This phase (scope freeze)
 - [ ] XCUITest for the non-AR Success Metric path: create experience → add a model → save → export → reopen the exported file. (Placing needs AR, so in the Simulator this stops at the import review.)
-- [ ] Open a PR from the feature branch into `main` (user merges).
+- [x] Open a PR from the feature branch into `main` (PR #1, 2026-12-09; user merges).
 - [ ] TestFlight: App Store Connect record for `ie.ncad.fis`, privacy answers, upload a build.
 - [ ] Irish: a fluent reader to check "do Fís" vs "do Fhís", and the `needs_review` strings generally (10 more added 2026-12-08 for the starter content).
 

@@ -1,12 +1,12 @@
 # Current Status
 
-**Last updated:** 2026-12-08: starter models and templates added, verified in the Simulator
+**Last updated:** 2026-12-09: PR #1 opened (starter content); Linux CI fixed, green
 **Phase / focus:** Merge to `main` and TestFlight. Device checks are owed (owner chose Simulator-only testing for now).
 **Build:** ✅ package and iOS app build; Simulator suites green
 **Last gate:** `swift test` + `xcodebuild … test` (iOS Simulator, asset + UI) | tree of the starter-content commit (on d95bac9) | 76/76 package, 31/31 asset, 8/8 UI, 0 skipped. Run after the fresh-context review's fixes.
 
 ## What works right now
-- [x] Package (FisCore, CLI) builds and passes on macOS; CI runs it on Linux.
+- [x] Package (FisCore, CLI) builds and passes on macOS and in Linux CI (CI had been red since 2026-10-20 on an unguarded `import os`; fixed 2026-12-09).
 - [x] App builds for Simulator and device as Fís (`ie.ncad.fis`); asset and UI tests pass in the Simulator.
 - [x] Starter models: 13 CC0/CC-BY models import without warnings at their real size and render offscreen; the fox keeps its animation.
 - [x] Templates: treasure hunt, art installation, product at true scale validate clean, open as new experiences, and every element builds; the hunt plays to completion in the behaviour engine.
@@ -16,7 +16,7 @@
 - Import review preview draws black in the Simulator (pre-existing December feature). Offscreen renders of the same models are fine; check on a device before calling it a bug.
 
 ## Next 3 tasks (in order)
-1. Open a PR from the feature branch into `main` (owner merges).
+1. Owner merges PR #1 (Fiavaion/Fis, starter content + CI fix) into `main`.
 2. TestFlight: App Store Connect record for `ie.ncad.fis`, privacy answers, upload a build.
 3. When devices are to hand: install, run Test 3, then the starter content and template checks in notes/TODOs.md ("Owed on devices").
 
