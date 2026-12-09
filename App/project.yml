@@ -8,7 +8,7 @@
 
 name: Fis
 options:
-  bundleIdPrefix: ie.ncad
+  bundleIdPrefix: com.fiavaion
   deploymentTarget:
     iOS: "26.0"
   createIntermediateGroups: true
@@ -40,9 +40,15 @@ targets:
     platform: iOS
     sources:
       - path: Fis
+        excludes: ["Starter"]
+      # Starter models and templates (Samples/make_starter_content.py), copied
+      # as one folder so their relative paths survive.
+      - path: Fis/Starter
+        type: folder
+        buildPhase: resources
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: ie.ncad.fis
+        PRODUCT_BUNDLE_IDENTIFIER: com.fiavaion.fis
         INFOPLIST_FILE: Fis/Info.plist
         TARGETED_DEVICE_FAMILY: "1,2"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
@@ -66,7 +72,7 @@ targets:
       - path: FisUITests
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: ie.ncad.fis.uitests
+        PRODUCT_BUNDLE_IDENTIFIER: com.fiavaion.fis.uitests
         GENERATE_INFOPLIST_FILE: YES
         TEST_TARGET_NAME: Fis
     dependencies:
@@ -79,7 +85,7 @@ targets:
       - path: FisAssetTests
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: ie.ncad.fis.assettests
+        PRODUCT_BUNDLE_IDENTIFIER: com.fiavaion.fis.assettests
         GENERATE_INFOPLIST_FILE: YES
         SWIFT_VERSION: "5.0"
         SWIFT_STRICT_CONCURRENCY: minimal

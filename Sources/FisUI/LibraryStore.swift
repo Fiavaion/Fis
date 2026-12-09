@@ -52,6 +52,13 @@ public final class LibraryStore {
         return b
     }
 
+    /// Starts a new experience from one of the templates bundled with the app.
+    public func create(fromTemplate t: StarterCatalogue.Template, author: String) throws -> ExperienceBundle {
+        let b = try ExperienceBundle.instantiate(template: try StarterContent.url(t.file), into: authoringDir, author: author)
+        refresh()
+        return b
+    }
+
     /// Opens a `.arhunt` file from Files, AirDrop or Mail (PRD P1).
     public func open(file url: URL) throws -> ExperienceBundle {
         let scoped = url.startAccessingSecurityScopedResource()

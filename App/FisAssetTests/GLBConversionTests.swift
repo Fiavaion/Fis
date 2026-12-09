@@ -74,10 +74,10 @@ final class GLBConversionTests: XCTestCase {
         XCTAssertNotEqual(durations[0], durations[1], accuracy: 0.1)
 
         if let out = ProcessInfo.processInfo.environment["SNAPSHOT_DIR"] {
-            try await snapshot(bundle.url(for: walk.path), to: URL(fileURLWithPath: out).appendingPathComponent("fox-walk.png"))
+            try await Support.snapshot(bundle.url(for: walk.path), to: URL(fileURLWithPath: out).appendingPathComponent("fox-walk.png"))
             for name in ["anim-brainstem-robot.glb", "anim-cesium-man.glb"] {
                 let r = try await ImportPipeline.importAsset(try model(name), into: bundle)
-                try await snapshot(bundle.url(for: r.path), to: URL(fileURLWithPath: out).appendingPathComponent("\(name).png"))
+                try await Support.snapshot(bundle.url(for: r.path), to: URL(fileURLWithPath: out).appendingPathComponent("\(name).png"))
             }
         }
         ImportPipeline.finish(walk, keepingAsset: true, in: bundle)
@@ -97,26 +97,5 @@ final class GLBConversionTests: XCTestCase {
         let b = pivot.visualBounds(relativeTo: nil)
         XCTAssertEqual(max(b.extents.x, b.extents.y, b.extents.z), 1, accuracy: 0.01)
         XCTAssertEqual(simd_length(b.center), 0, accuracy: 0.01)
-    }
-
-    /// Renders the import preview a third of the way through the clip, for a
-    /// person to look at. Only runs when SNAPSHOT_DIR is set.
-    private func snapshot(_ url: URL, to file: URL) async throws {
-        let view = ARView(frame: CGRect(x: 0, y: 0, width: 300, height: 300), cameraMode: .nonAR, automaticallyConfigureSession: false)
-        view.environment.background = .color(.darkGray)
-        UIApplication.shared.connectedScenes.compactMap { ($0 as? UIWindowScene)?.keyWindow }.first?.addSubview(view)
-        defer { view.removeFromSuperview() }
-        let pivot = try await EntityFactory.previewModel(url)
-        let anchor = AnchorEntity(world: .zero)
-        anchor.addChild(pivot)
-        let camera = PerspectiveCamera()
-        camera.look(at: .zero, from: [1.3, 0.5, 1.3], relativeTo: nil)
-        anchor.addChild(camera)
-        view.scene.addAnchor(anchor)
-        guard let model = pivot.children.first, let clip = model.availableAnimations.first else { return }
-        model.playAnimation(clip.repeat())
-        try await Task.sleep(for: .milliseconds(250))
-        let image: UIImage? = await withCheckedContinuation { c in view.snapshot(saveToHDR: false) { c.resume(returning: $0) } }
-        try image?.pngData()?.write(to: file)
     }
 }

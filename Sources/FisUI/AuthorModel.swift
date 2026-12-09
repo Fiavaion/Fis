@@ -32,6 +32,9 @@ public final class AuthorModel {
     var selection: String?
     var toast: String?
     var pendingImport: ImportPipeline.Result?
+    /// The starter model behind `pendingImport`, whose name, credit and
+    /// description go on the element instead of "Own work".
+    var pendingStarter: StarterCatalogue.Model?
     var isBusy = false
     var isPreviewing = false
     var cleanFrame = false
@@ -173,6 +176,18 @@ public final class AuthorModel {
         }
     }
 
+    /// Imports one of the models bundled with the app, through the same review.
+    func importStarter(_ m: StarterCatalogue.Model) async {
+        do {
+            await importFile(try StarterContent.url(m.file))
+        } catch {
+            toast = error.localizedDescription
+        }
+        // Paired with pendingImport in the same step, before the review sheet
+        // can appear, so a credit never lands on another import.
+        pendingStarter = pendingImport == nil ? nil : m
+    }
+
     /// Places the reviewed import on the surface at the centre of the screen.
     /// Returns false, keeping the import for another try, while AR has no
     /// surface or camera frame yet.
@@ -185,20 +200,26 @@ public final class AuthorModel {
         if r.kind == .image || r.kind == .video { e.faceViewer = false }
         if !r.metrics.animationClips.isEmpty { e.playback = Playback(loop: true, autoplay: true) }
         // Models exported in centimetres arrive 100× too big: start them at a sensible size.
-        if let size = r.metrics.boundingSize, max(size.x, size.y, size.z) > 20 {
-            let s = 1 / max(size.x, size.y, size.z)
-            e.transform.scale = Vec3(s, s, s)
+        if let s = r.metrics.centimetreRescale { e.transform.scale = Vec3(s, s, s) }
+        if let s = pendingStarter {
+            e.credit = s.credit
+            var label = WallLabel()
+            label.altText = s.altText
+            e.label = label
+        } else {
+            e.credit = Credit(creator: experience.author, source: String(localized: "Own work"))
         }
-        e.credit = Credit(creator: experience.author, source: String(localized: "Own work"))
         guard add(e) else { return false }
         ImportPipeline.finish(r, keepingAsset: true, in: bundle)
         pendingImport = nil
+        pendingStarter = nil
         return true
     }
 
     func discardPendingImport() {
         if let r = pendingImport { ImportPipeline.finish(r, keepingAsset: false, in: bundle) }
         pendingImport = nil
+        pendingStarter = nil
     }
 
     /// Keeps a different animation of an animated GLB that was converted on import.

@@ -14,15 +14,16 @@ iPhone** (green tests alone never count):
    every media type working.
 3. A class can each make and share a piece in one studio session without help.
 
-The device checks are run from the device test procedure (Test 3, rows N1–N21; link in
+The device checks are run from the device test procedure (Test 3, rows N1–N28; link in
 `CLAUDE.local.md`). The automated part of the path is the round-trip and UI tests below.
 
 ## Scope freeze
-- **Now:** install the current build on iPhone and iPad, run Test 3 and fix what it finds,
-  merge the feature branch into `main`, get a TestFlight build.
-- **Next phase:** a bundled set of default models (redistributable licences only: CC0 or
-  similar, never personal-use files) and starter templates — treasure hunt, art
-  installation with digital media, product at true scale.
+- **Done (2026-12-08):** bundled starter models and templates (ADR-002), verified in the
+  Simulator; brought forward from the next phase at the owner's request.
+- **Now:** merge the feature branch into `main`, get a TestFlight build.
+- **Owed on devices (owner's call, 2026-12-08: Simulator testing for now):** install on
+  iPhone and iPad and run Test 3, including the starter models and templates. Until then the
+  Success Metric is not met: the Simulator cannot run AR.
 - **Deferred:** the observed student pilot, everything in the PRD's post-MVP roadmap not
   named above, Android/web/visionOS.
 
@@ -50,6 +51,8 @@ third-party dependency (GLTFKit2). Formerly called Cuardach (see docs/adr/ADR-00
 - CI (`.github/workflows/ci.yml`) runs `swift test`, a sample round-trip, and checks
   `docs/briefs.md` matches `swift run fis briefs --markdown`.
 - Demo bundles: `python3 -I Samples/make_sample.py`, `python3 -I Samples/make_demo.py`.
+- Starter models and templates: `python3 -I Samples/make_starter_content.py` (network; writes
+  `App/Fis/Starter/`, fails if an upstream model no longer matches its pinned SHA-256).
 
 # Workflow Conventions
 - Work on a feature branch; `main` changes only through a PR the user merges.
@@ -109,13 +112,14 @@ third-party dependency (GLTFKit2). Formerly called Cuardach (see docs/adr/ADR-00
 # Change Boundaries
 - **Never edit without explicit approval:**
   - CI and release config: `.github/`.
-  - Identifiers that shipped files and links depend on: bundle ID `ie.ncad.fis`, the
-    `.arhunt` UTI `ie.ncad.arhunt`, the `fis://` URL scheme, the manifest `schemaVersion`
+  - Identifiers that shipped files and links depend on: bundle ID `com.fiavaion.fis`, the
+    `.arhunt` UTI `com.fiavaion.arhunt` (ADR-003), the `fis://` URL scheme, the manifest `schemaVersion`
     and `docs/manifest.schema.json`, world-map anchor prefixes (`fis:`, legacy `cuardach:`).
     A change here strands existing experiences or links.
   - Signing: `DEVELOPMENT_TEAM` stays empty in `App/project.yml`; the team ID is passed on
     the command line and never committed.
-  - `LICENSE`, and the licence/credit of any asset under `Samples/`.
+  - `LICENSE`, and the licence/credit of any asset under `Samples/` or `App/Fis/Starter/`.
+    Bundled models are CC0 or CC-BY 4.0 only (ADR-002).
 - **Surgical scope:** edit only the code a change needs and its direct tests — do not touch
   shared code in `FisCore` unless a *failing test* proves you must.
 - **Never commit** personal-use test media or models (the Apple Quick Look models, anything in

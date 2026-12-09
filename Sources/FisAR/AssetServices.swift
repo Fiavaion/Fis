@@ -134,6 +134,12 @@ public enum ImportPipeline {
                 cleanup = usdz.deletingLastPathComponent()
                 bytes = (try? usdz.resourceValues(forKeys: [.fileSizeKey]).fileSize) ?? bytes
                 metrics.convertedToUSDZ = true
+                // Measure what will be shown: the raw vertices ignore node transforms,
+                // such as a root scale that gives a centimetre model its real size.
+                if let entity = try? await Entity(contentsOf: usdz) {
+                    let e = entity.visualBounds(relativeTo: nil).extents
+                    metrics.boundingSize = Vec3(Double(e.x), Double(e.y), Double(e.z))
+                }
                 if sourceClips.count > 1 { stagedSource = try? stage(source) }
             }
         case .usdz, .reality:

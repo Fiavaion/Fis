@@ -50,6 +50,29 @@ enum Support {
         try ExperienceBundle.create(Experience(title: "Asset test", author: "Tests"), in: temporaryParent())
     }
 
+    /// Renders a model as the import preview shows it (animation playing, if
+    /// it has one) to a PNG, for a person to look at. Callers run it only
+    /// when SNAPSHOT_DIR is set.
+    static func snapshot(_ url: URL, to file: URL) async throws {
+        let view = ARView(frame: CGRect(x: 0, y: 0, width: 300, height: 300), cameraMode: .nonAR, automaticallyConfigureSession: false)
+        view.environment.background = .color(.darkGray)
+        UIApplication.shared.connectedScenes.compactMap { ($0 as? UIWindowScene)?.keyWindow }.first?.addSubview(view)
+        defer { view.removeFromSuperview() }
+        let pivot = try await EntityFactory.previewModel(url)
+        let anchor = AnchorEntity(world: .zero)
+        anchor.addChild(pivot)
+        let camera = PerspectiveCamera()
+        camera.look(at: .zero, from: [1.3, 0.5, 1.3], relativeTo: nil)
+        anchor.addChild(camera)
+        view.scene.addAnchor(anchor)
+        if let model = pivot.children.first, let clip = model.availableAnimations.first {
+            model.playAnimation(clip.repeat())
+        }
+        try await Task.sleep(for: .milliseconds(250))
+        let image: UIImage? = await withCheckedContinuation { c in view.snapshot(saveToHDR: false) { c.resume(returning: $0) } }
+        try image?.pngData()?.write(to: file)
+    }
+
     static func firstModel(_ e: Entity) -> ModelComponent? {
         if let m = e.components[ModelComponent.self] { return m }
         for c in e.children { if let m = firstModel(c) { return m } }

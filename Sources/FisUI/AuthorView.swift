@@ -7,7 +7,7 @@ import SwiftUI
 import UniformTypeIdentifiers
 
 enum AuthorSheet: String, Identifiable {
-    case scene, inspector, behaviours, anchors, studio, crit, export, importReview, experience
+    case scene, inspector, behaviours, anchors, studio, crit, export, importReview, experience, starterModels
     var id: String { rawValue }
 }
 
@@ -98,7 +98,7 @@ struct AuthorScreen: View {
         .onChange(of: model.pendingImport != nil) { _, has in if has { sheet = .importReview } }
         .sheet(item: $sheet) { which in
             NavigationStack { panel(which) }
-                .presentationDetents(which == .export || which == .importReview ? [.large] : [.medium, .large])
+                .presentationDetents([.export, .importReview, .starterModels].contains(which) ? [.large] : [.medium, .large])
                 .presentationBackgroundInteraction(.enabled(upThrough: .medium))
         }
         .fileImporter(isPresented: $showingFiles, allowedContentTypes: Self.importTypes) { result in
@@ -219,12 +219,14 @@ struct AuthorScreen: View {
                         Menu {
                             Button { showingFiles = true } label: { Label("From Files", systemImage: "folder") }
                             Button { showingPhotos = true } label: { Label("From Photos", systemImage: "photo.on.rectangle") }
+                            Button { sheet = .starterModels } label: { Label("Starter models", systemImage: "cube.box") }
                             Button { addingText = true } label: { Label("Text", systemImage: "textformat") }
                         } label: {
                             Image(systemName: "plus").font(.title2.weight(.semibold)).frame(width: 56, height: 56)
                                 .background(.tint, in: Circle()).foregroundStyle(.white)
                         }
                         .accessibilityLabel("Add element")
+                        .disabled(model.isBusy)  // one import at a time
                         OverlayButton(title: "Elements", systemImage: "list.bullet") { sheet = .scene }
                         if model.selection != nil {
                             OverlayButton(title: "Adjust", systemImage: "slider.horizontal.3") { sheet = .inspector }
@@ -278,6 +280,7 @@ struct AuthorScreen: View {
         case .export: ExportPanel(model: model)
         case .importReview: ImportReviewPanel(model: model) { sheet = nil }
         case .experience: ExperiencePanel(model: model)
+        case .starterModels: StarterModelsPanel(model: model) { sheet = nil }
         }
     }
 }
