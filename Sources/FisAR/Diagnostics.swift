@@ -1,3 +1,4 @@
+#if canImport(os) && os(iOS)
 import os
 
 /// On-device diagnostics through Apple's unified log. Local only: nothing is
@@ -12,3 +13,4 @@ public enum Log {
     public static let library = Logger(subsystem: subsystem, category: "library")
     public static let capture = Logger(subsystem: subsystem, category: "capture")
 }
+#endif
