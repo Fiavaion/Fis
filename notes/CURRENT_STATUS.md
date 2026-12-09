@@ -16,13 +16,13 @@
 - Import review preview draws black in the Simulator (pre-existing December feature). Offscreen renders of the same models are fine; check on a device before calling it a bug.
 
 ## Next 3 tasks (in order)
-1. Owner merges PR #1 (Fiavaion/Fis, starter content + CI fix) into `main`.
-2. TestFlight: App Store Connect record for `com.fiavaion.fis`, privacy answers, upload a build.
-3. When devices are to hand: install, run Test 3, then the starter content and template checks in notes/TODOs.md ("Owed on devices").
+1. Owner: merge PR #1; create the App Store Connect app (`com.fiavaion.fis` is registered, with its App Store profile), answer "no data collected", add an internal TestFlight group with automatic distribution.
+2. Upload the signed build waiting in `.scratch/export/Fis.ipa` (0.1.0 (1), made from 500c428): `xcodebuild -exportArchive` with `destination` upload, or re-archive from `main` after the merge (same content).
+3. Install on the iPhone and iPad over Wi-Fi, run the asset and UI tests on them, then the owner runs Test 3 (N1–N28).
 
 ## Blockers
-- TestFlight needs App Store Connect access and an app record for `com.fiavaion.fis` (owner action).
-- Device checks need the iPhone and iPad connected and unlocked (owner action).
+- TestFlight needs the App Store Connect app record (owner action; Apple has no API to create it).
+- Device installs need the devices unlocked on the Mac's Wi-Fi; on 2026-12-09 the iPhone answered over Wi-Fi but the developer disk image would not mount (probably locked; else one cable connection). The iPad Pro was unreachable.
 
 ## Reference links
 - Success metric / scope: @CLAUDE.md

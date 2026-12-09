@@ -11,9 +11,9 @@ Single source of truth for tasks. Inline tag: `TODO[cl]:`. `/end` syncs this fil
 - [ ] Irish: a fluent reader to check "do Fís" vs "do Fhís", and the `needs_review` strings generally (10 more added 2026-12-08 for the starter content).
 
 ### Owed on devices (owner chose Simulator-only testing on 2026-12-08)
-- [ ] Install on iPhone 14 and iPad Pro; run Test 3 (N1–N21) from the device test procedure and fix what it finds.
-- [ ] On a device: place each starter model at its real size; play the three templates from printed markers, the treasure hunt to its completion message.
-- [ ] On a device: does the import review's model preview draw? It is black in the Simulator (docs/architecture.md, Known gaps).
+- [ ] Install on iPhone 14 and iPad Pro (over Wi-Fi works; devices must be unlocked); run Test 3 (N1–N28) from the device test procedure and fix what it finds.
+- [ ] On a device: starter models and templates, Test 3 rows N22–N28. Marker PDFs for the templates and the studio demo are in the owner's demo folder (`Markers/`).
+- [ ] On a device: does the import review's model preview draw? It is black in the Simulator (docs/architecture.md, Known gaps). Running the UI tests on the device answers it (screenshot).
 - [ ] Confirm animated GLB → USDZ conversion and Spaces on a device (Simulator-only so far).
 - [ ] iPhone parity check for authoring (the Success Metric covers iPhone as well as iPad).
 

@@ -14,7 +14,7 @@ iPhone** (green tests alone never count):
    every media type working.
 3. A class can each make and share a piece in one studio session without help.
 
-The device checks are run from the device test procedure (Test 3, rows N1–N21; link in
+The device checks are run from the device test procedure (Test 3, rows N1–N28; link in
 `CLAUDE.local.md`). The automated part of the path is the round-trip and UI tests below.
 
 ## Scope freeze
