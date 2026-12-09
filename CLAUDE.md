@@ -112,8 +112,8 @@ third-party dependency (GLTFKit2). Formerly called Cuardach (see docs/adr/ADR-00
 # Change Boundaries
 - **Never edit without explicit approval:**
   - CI and release config: `.github/`.
-  - Identifiers that shipped files and links depend on: bundle ID `ie.ncad.fis`, the
-    `.arhunt` UTI `ie.ncad.arhunt`, the `fis://` URL scheme, the manifest `schemaVersion`
+  - Identifiers that shipped files and links depend on: bundle ID `com.fiavaion.fis`, the
+    `.arhunt` UTI `com.fiavaion.arhunt` (ADR-003), the `fis://` URL scheme, the manifest `schemaVersion`
     and `docs/manifest.schema.json`, world-map anchor prefixes (`fis:`, legacy `cuardach:`).
     A change here strands existing experiences or links.
   - Signing: `DEVELOPMENT_TEAM` stays empty in `App/project.yml`; the team ID is passed on

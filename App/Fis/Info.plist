@@ -48,7 +48,7 @@
 	<array>
 		<dict>
 			<key>UTTypeIdentifier</key>
-			<string>ie.ncad.arhunt</string>
+			<string>com.fiavaion.arhunt</string>
 			<key>UTTypeDescription</key>
 			<string>Fís AR Experience</string>
 			<key>UTTypeConformsTo</key>
@@ -64,7 +64,7 @@
 				</array>
 				<key>public.mime-type</key>
 				<array>
-					<string>application/vnd.ncad.arhunt+zip</string>
+					<string>application/vnd.fiavaion.arhunt+zip</string>
 				</array>
 			</dict>
 		</dict>
@@ -80,7 +80,7 @@
 			<string>Owner</string>
 			<key>LSItemContentTypes</key>
 			<array>
-				<string>ie.ncad.arhunt</string>
+				<string>com.fiavaion.arhunt</string>
 			</array>
 		</dict>
 		<!-- PRD A1: models, images, video and sound sent by AirDrop or "Open in…"
@@ -142,7 +142,7 @@
 	<array>
 		<dict>
 			<key>CFBundleURLName</key>
-			<string>ie.ncad.fis</string>
+			<string>com.fiavaion.fis</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
 				<string>fis</string>

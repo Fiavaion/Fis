@@ -3,7 +3,7 @@ import Foundation
 /// Bundle layout constants (PRD: Bundle).
 public enum BundleLayout {
     public static let fileExtension = "arhunt"
-    public static let uti = "ie.ncad.arhunt"
+    public static let uti = "com.fiavaion.arhunt"
     public static let manifest = "manifest.json"
     public static let assets = "assets"
     public static let maps = "maps"

@@ -96,4 +96,4 @@ Fís is a general creative tool, rated 4+, for students, lecturers and anyone op
 
 ## Licence
 
-MIT (proposed in the PRD; see [LICENSE](LICENSE)). The starter models keep their own licences, CC0 or CC-BY 4.0, listed with their credits in [App/Fis/Starter/CREDITS.md](App/Fis/Starter/CREDITS.md). The app is called Fís (bundle identifier `ie.ncad.fis`); it was called Cuardach until December 2026.
+MIT (proposed in the PRD; see [LICENSE](LICENSE)). The starter models keep their own licences, CC0 or CC-BY 4.0, listed with their credits in [App/Fis/Starter/CREDITS.md](App/Fis/Starter/CREDITS.md). Fís is a Fiavaion project (bundle identifier `com.fiavaion.fis`, see [ADR-003](docs/adr/ADR-003-fiavaion-identifiers.md)); it was called Cuardach until December 2026.

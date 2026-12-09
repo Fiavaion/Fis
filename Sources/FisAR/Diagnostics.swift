@@ -5,7 +5,7 @@ import os
 /// collected or sent. Never log coordinates or file contents; mark file and
 /// element names `.private`. See docs/architecture.md, "Diagnostics".
 public enum Log {
-    public static let subsystem = "ie.ncad.fis"
+    public static let subsystem = "com.fiavaion.fis"
     public static let importing = Logger(subsystem: subsystem, category: "import")
     public static let session = Logger(subsystem: subsystem, category: "ar-session")
     public static let anchors = Logger(subsystem: subsystem, category: "anchors")
