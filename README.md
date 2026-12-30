@@ -83,6 +83,10 @@ xcodebuild ... FIS_REPORT_EMAIL=someone@example.org
 
 The link appears only in the library's long-press menu for an opened experience, never in the player.
 
+### Film mode
+
+Fís has a film mode for its how-to video series: a virtual room in place of the camera, so the AR screens can be filmed in the Simulator. It is off in every build this repository makes and is compiled only into the video pipeline's own Simulator build ([ADR-004](docs/adr/ADR-004-film-mode.md)).
+
 ## Who it is for
 
 Fís is a general creative tool, rated 4+, for students, lecturers and anyone opening their work. Children can play experiences, and the player is built for that (big targets, no reading-heavy screens, no accounts, no links out), but it is meant to be used with a teacher or parent alongside: in a classroom, on a class trip, or as a family. It is not a children's app and is not listed in the App Store Kids Category. Details are in [docs/data-protection.md](docs/data-protection.md).
