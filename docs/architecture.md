@@ -35,19 +35,21 @@ fis (CLI)                  uses FisCore only
 
 **Media plays from the element or from behaviours.** `playback.autoplay` starts an element's own clip, video or sound whenever it is showing; `SceneRuntime.syncPlayback` is the one place that decides, and it is safe to call after any edit. Newly imported video and animated models get the flag; bundles without it behave as before, so "tap to play" behaviours are not pre-empted. While editing, only animations play; video and sound wait for the player or "Preview as player".
 
+**Film mode (ADR-004).** For the how-to videos only, a Simulator build given `-DFIS_FILM` and launched with `-FisFilmRoom <name>` swaps the camera for a virtual room (`FisAR/FilmMode.swift`). It covers tracking, placement, markers, scans and a camera a driver moves through a control file. Author and player modes see Fís's own `SessionAnchor`, `SavedScan` and `MarkerImage` types rather than ARKit's, so ARKit and film mode feed the same path. No build this repository makes contains it.
+
 **Concurrency.** FisCore is strict Swift 6. The ARKit/SwiftUI targets are `@MainActor`, compiled in Swift 5 mode with complete concurrency checking reported as warnings, because ARKit's delegate API is not fully `Sendable`-annotated. Switch them to `.v6` once the first device build is clean.
 
 ## Diagnostics
 
-The AR and UI layers write to Apple's unified log (`Log` in `FisAR/Diagnostics.swift`), subsystem `ie.ncad.fis`, with categories `import`, `ar-session`, `anchors`, `behaviours`, `library` and `capture`. They record state changes and failures, not frames: import measurements and warnings, tracking state and reason, world mapping and geotracking state, relocalisation, markers detected, tracked and lost, the resolver's session choice and events, world-map loads and saves, entity build failures, routing of files sent to the app, and capture errors.
+The AR and UI layers write to Apple's unified log (`Log` in `FisAR/Diagnostics.swift`), subsystem `com.fiavaion.fis`, with categories `import`, `ar-session`, `anchors`, `behaviours`, `library` and `capture`. They record state changes and failures, not frames: import measurements and warnings, tracking state and reason, world mapping and geotracking state, relocalisation, markers detected, tracked and lost, the resolver's session choice and events, world-map loads and saves, entity build failures, routing of files sent to the app, and capture errors.
 
-To read it, filter the Xcode console by `subsystem:ie.ncad.fis` while running from Xcode, or open Console.app with the iPhone connected and search for the subsystem (turn on Action > Include Info Messages; debug lines appear only with Include Debug Messages). After the fact, a sysdiagnose from the device holds the log archive.
+To read it, filter the Xcode console by `subsystem:com.fiavaion.fis` while running from Xcode, or open Console.app with the iPhone connected and search for the subsystem (turn on Action > Include Info Messages; debug lines appear only with Include Debug Messages). After the fact, a sysdiagnose from the device holds the log archive.
 
 The log stays on the device; the app collects and sends nothing. Coordinates and file contents are never logged. Element and anchor ids and world-map file names are logged; file names and error texts that can contain them are marked `.private`, so they show in full only while the app runs attached to Xcode's debugger and appear as `<private>` elsewhere.
 
 ## Testing
 
-`swift test` runs 71 XCTest cases on macOS or Linux:
+`swift test` runs 76 XCTest cases on macOS or Linux:
 
 - **Model:** the PRD's example manifest decodes; unknown keys and enum values round-trip byte-stably; Euler/quaternion conversion; time windows.
 - **Bundles:** pack/unpack round trip; deflated, Finder-wrapped zips made by Python's `zipfile`; zip slip; size limits; corruption detection; CRC-32; manifest error messages; read-only newer schemas.
@@ -55,13 +57,15 @@ The log stays on the device; the app collects and sends nothing. Coordinates and
 - **Anchor resolver:** priority walk and silent upgrade, fallback when an anchor is lost, map choice, map switching, the 30-second relocalisation hint, GPS plane fallback, session-mode choice.
 - **Geo, assets, validator, Studio:** distances and bearings; GLB inspection; import warnings; validation codes; catalogue HTML escaping; licence restrictions; marker patterns; briefs.
 - **Sample:** `Samples/courtyard-hunt.arhunt` validates, and its marker PNGs (drawn by the Python port of `MarkerPattern`) decode to exactly the Swift pattern.
+- **Starter content:** every bundled model is CC0 or CC-BY 4.0 with a creator and source link, and is a GLB the importer takes without warnings; each template starts a new experience (fresh id, nothing overwritten) that validates clean; the treasure hunt plays to completion through the behaviour engine.
 
 The iOS layers can only be compiled with the iOS SDK. On Linux their sources are syntax-checked: inactive `#if` blocks are still parsed.
 
 `xcodebuild test` on an iOS Simulator runs two more suites, neither of which needs a camera:
 
-- **Asset tests (26, app-hosted):** real files through `ImportPipeline` and `EntityFactory`: every media type, EXIF stripping, downscaling, blocked formats, both sample bundles, animated GLB conversion (clip length within 6 % of the source, same triangles and bounds, choosing another clip), autoplay and its switches, image shrinking at export, the report link. They read personal test media from `~/Desktop/Fis Demo` and skip what is absent.
-- **UI tests (6):** library, creating, deleting with confirmation, remixing, the scene list with its spaces, the export panel.
+- **Asset tests (31, app-hosted):** real files through `ImportPipeline` and `EntityFactory`: every media type, EXIF stripping, downscaling, blocked formats, both sample bundles, animated GLB conversion (clip length within 6 % of the source, same triangles and bounds, choosing another clip), autoplay and its switches, image shrinking at export, the report link. They read personal test media from `~/Desktop/Fis Demo` and skip what is absent. The starter content tests read only what ships in the app, so they never skip: each starter model imports without warnings and comes out at its stated real size (the fox keeps its animation), and every element and variant of every template builds.
+- **Film mode tests (in a build with `-DFIS_FILM` only):** 3 UI tests in the `test` room, covering placing a starter model at the crosshair, the scan going from weak to good as the camera moves, saving and reopening, a template's marker found in author mode, and a player's found count rising at a marker. There is also an asset test that a film scan is never read as a world map.
+- **UI tests (9):** library, creating, deleting with confirmation, remixing, the scene list with its spaces, the export panel, starting from a template, adding a starter model up to its import review, and the share path: a template exported as a `.arhunt`, saved to Files, and opened from Files in the player with all its elements (with screenshots kept in the test results).
 
 ## PRD traceability
 
@@ -95,6 +99,10 @@ The iOS layers can only be compiled with the iOS SDK. On Linux their sources are
 
 ## Known gaps
 
+- **Starter models and templates on a device.** Imported, rendered offscreen and measured in the Simulator; placing them, the template markers and the hunt in AR have not been seen on a device.
+- **Import preview in the Simulator.** The turning preview in the import review shows black in the Simulator, although the same models render offscreen through the same loader. In film mode it shows its light background, but still no model, not even a plain test box: a second RealityKit view draws only its background while the room view is live. Check it on a device before treating it as a bug.
+- **Anchor and scan types refactored before the device pass.** The UI layer moved from ARKit's anchor, world-map and reference-image types to Fís's own (ADR-004). Behaviour on a device should be unchanged; Test 3 confirms it.
+- **Template text** (titles, summaries, clues, statements) is English only: it is data in `catalogue.json` and the templates, not string-catalogue keys.
 - **Converted GLBs on a device.** Conversion is tested in the Simulator, including a rendered frame of each test model mid-animation. SceneKit's exporter can differ between OS versions, so the first animated GLB imported on each new iOS release is worth a look. Materials come through SceneKit's conversion and can differ slightly from the static GLB loader's.
 - **Irish.** Every string in the catalogue has an Irish translation, all marked "needs review": they were machine-drafted and want a fluent reader. Import warnings, validator messages and marker-sheet text come from `FisCore` and are English only.
 - **Accessibility (P11).** Labels, announcements, large targets and Reduce Motion are in; a VoiceOver walk-through on a device has not been done.

@@ -4,7 +4,7 @@ An experience is a single file the author owns. It opens offline, needs no serve
 
 ## Container
 
-- A ZIP archive with the extension `.arhunt`, UTI `ie.ncad.arhunt`, MIME type `application/vnd.ncad.arhunt+zip`.
+- A ZIP archive with the extension `.arhunt`, UTI `com.fiavaion.arhunt`, MIME type `application/vnd.fiavaion.arhunt+zip`.
 - Entries may be stored or deflated. Fís writes stored entries (the contents are already compressed) with `manifest.json` first.
 - Paths use `/`, are relative, and never contain `..`. Readers must reject anything else.
 - A single top-level wrapper folder is accepted on read (`My Hunt/manifest.json`), so a folder zipped by Finder still opens. `__MACOSX/` and `.DS_Store` are ignored.

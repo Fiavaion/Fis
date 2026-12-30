@@ -663,8 +663,14 @@ struct ImportReviewPanel: View {
             // Swiping the sheet away would strand pendingImport and block later
             // imports; Place or Discard are the ways out.
             .interactiveDismissDisabled()
-            .onAppear { name = (r.path as NSString).lastPathComponent.components(separatedBy: ".").first?.replacingOccurrences(of: "-", with: " ").capitalized ?? "" }
+            .onAppear { name = model.pendingStarter?.name ?? Self.suggestedName(r.path) }
         }
+    }
+
+    /// "assets/old-lamp.glb" -> "Old Lamp".
+    static func suggestedName(_ path: String) -> String {
+        (path as NSString).lastPathComponent.components(separatedBy: ".").first?
+            .replacingOccurrences(of: "-", with: " ").capitalized ?? ""
     }
 
     private func kindName(_ k: ElementKind) -> LocalizedStringKey {

@@ -29,15 +29,6 @@ public enum MarkerRenderer {
         }
     }
 
-    /// The reference image ARKit detects. `physicalWidthM` is the printed
-    /// width of the whole image, quiet zone included.
-    public static func referenceImage(for anchor: FisCore.Anchor, image: UIImage) -> ARReferenceImage? {
-        guard let cg = image.cgImage, let w = anchor.physicalWidthM, w > 0 else { return nil }
-        let ref = ARReferenceImage(cg, orientation: .up, physicalWidth: CGFloat(w))
-        ref.name = anchor.id
-        return ref
-    }
-
     public static func qrImage(_ text: String, size: CGFloat) -> UIImage? {
         let f = CIFilter.qrCodeGenerator()
         f.message = Data(text.utf8)

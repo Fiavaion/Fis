@@ -29,20 +29,20 @@ public final class ARSceneController: NSObject {
     public private(set) var hasDetectedPlane = false
     public let hasLiDAR = ARWorldTrackingConfiguration.supportsSceneReconstruction(.mesh)
 
-    /// A session anchor appeared or updated: image, geo, or a named anchor restored from a world map.
-    @ObservationIgnored public var onAnchor: ((ARAnchor) -> Void)?
+    /// A marker, geo anchor or element anchor restored from a scan appeared or changed.
+    @ObservationIgnored public var onAnchor: ((SessionAnchor) -> Void)?
     /// The session finished relocalising against the world map it was given.
     @ObservationIgnored public var onRelocalised: (() -> Void)?
     /// Called once per rendered frame with seconds since the last frame.
     @ObservationIgnored public var onUpdate: ((TimeInterval) -> Void)?
 
     /// Prefix for ARAnchors this app adds to world maps; the rest is the manifest anchor id.
-    public static let anchorPrefix = "fis:"
+    nonisolated public static let anchorPrefix = "fis:"
     /// Scans saved before the app was renamed from Cuardach use this prefix.
-    static let legacyAnchorPrefix = "cuardach:"
+    nonisolated static let legacyAnchorPrefix = "cuardach:"
 
     /// The manifest anchor id an ARAnchor's name stands for, if this app made it.
-    public static func anchorId(fromName name: String?) -> String? {
+    nonisolated public static func anchorId(fromName name: String?) -> String? {
         guard let name else { return nil }
         for p in [anchorPrefix, legacyAnchorPrefix] where name.hasPrefix(p) { return String(name.dropFirst(p.count)) }
         return nil
@@ -54,11 +54,21 @@ public final class ARSceneController: NSObject {
     /// Last logged states, so the per-frame and per-update callbacks log changes only.
     @ObservationIgnored private var geoState: ARGeoTrackingStatus.State?
     @ObservationIgnored private var markerTracked: [UUID: Bool] = [:]
+    #if FIS_FILM && targetEnvironment(simulator)
+    /// The virtual room that stands in for the camera in film mode (ADR-004).
+    @ObservationIgnored let film: FilmStage?
+    #endif
 
     public override init() {
-        arView = ARView(frame: .zero, cameraMode: .ar, automaticallyConfigureSession: false)
-        super.init()
         // NSObject's init is nonisolated; this class is only ever made on the main actor.
+        #if FIS_FILM && targetEnvironment(simulator)
+        let film = MainActor.assumeIsolated { FilmStage.fromLaunch() }
+        self.film = film
+        arView = MainActor.assumeIsolated { ARView(frame: .zero, cameraMode: film == nil ? .ar : .nonAR, automaticallyConfigureSession: false) }
+        #else
+        arView = ARView(frame: .zero, cameraMode: .ar, automaticallyConfigureSession: false)
+        #endif
+        super.init()
         MainActor.assumeIsolated {
             EntityFactory.registerComponents()
             arView.session.delegate = self
@@ -66,6 +76,9 @@ public final class ARSceneController: NSObject {
             updateSubscription = arView.scene.subscribe(to: SceneEvents.Update.self) { [weak self] event in
                 self?.onUpdate?(event.deltaTime)
             }
+            #if FIS_FILM && targetEnvironment(simulator)
+            film?.install(in: arView) { [weak self] event in self?.apply(event) }
+            #endif
         }
     }
 
@@ -86,34 +99,34 @@ public final class ARSceneController: NSObject {
     }
 
     /// Author mode: world tracking so a world map can be captured (PRD L1).
-    public func runAuthoring(initialMap: ARWorldMap? = nil, images: Set<ARReferenceImage> = []) {
-        let c = worldConfiguration()
-        c.initialWorldMap = initialMap
-        c.detectionImages = images
-        c.maximumNumberOfTrackedImages = min(4, images.count)
-        run(c, mode: .authoring, relocalising: initialMap != nil)
+    public func runAuthoring(initialMap: SavedScan? = nil, markers: [MarkerImage] = []) {
+        run(worldConfiguration(), mode: .authoring, scan: initialMap, markers: markers)
     }
 
-    /// Player mode with a saved world map and/or markers.
-    public func runWorld(map: ARWorldMap?, images: Set<ARReferenceImage>) {
-        let c = worldConfiguration()
-        c.initialWorldMap = map
-        c.detectionImages = images
-        c.maximumNumberOfTrackedImages = min(4, images.count)
-        run(c, mode: .world, relocalising: map != nil)
+    /// Player mode with a saved scan and/or markers.
+    public func runWorld(map: SavedScan?, markers: [MarkerImage]) {
+        run(worldConfiguration(), mode: .world, scan: map, markers: markers)
     }
 
     /// Player mode with Apple Location Anchors (PRD P5 tier 1).
-    public func runGeo(images: Set<ARReferenceImage>) {
+    public func runGeo(markers: [MarkerImage]) {
         let c = ARGeoTrackingConfiguration()
         c.planeDetection = [.horizontal, .vertical]
         c.environmentTexturing = .automatic
-        c.detectionImages = images
-        c.maximumNumberOfTrackedImages = min(4, images.count)
-        run(c, mode: .geo, relocalising: false)
+        run(c, mode: .geo, scan: nil, markers: markers)
     }
 
-    private func run(_ c: ARConfiguration, mode: Mode, relocalising: Bool) {
+    private func run(_ c: ARConfiguration, mode: Mode, scan: SavedScan?, markers: [MarkerImage]) {
+        let images = Set(markers.map(\.referenceImage))
+        if let c = c as? ARWorldTrackingConfiguration {
+            if case .worldMap(let map)? = scan?.content { c.initialWorldMap = map }
+            c.detectionImages = images
+            c.maximumNumberOfTrackedImages = min(4, images.count)
+        } else if let c = c as? ARGeoTrackingConfiguration {
+            c.detectionImages = images
+            c.maximumNumberOfTrackedImages = min(4, images.count)
+        }
+        let relocalising = scan != nil
         removeAllElements()
         expectingRelocalisation = relocalising
         isRelocalising = relocalising
@@ -122,14 +135,26 @@ public final class ARSceneController: NSObject {
         self.mode = mode
         geoState = nil
         markerTracked.removeAll()
-        let markers = (c as? ARWorldTrackingConfiguration)?.detectionImages?.count ?? (c as? ARGeoTrackingConfiguration)?.detectionImages?.count ?? 0
-        Log.session.notice("Run \(String(describing: mode), privacy: .public) session: relocalising \(relocalising), \(markers) markers, LiDAR \(self.hasLiDAR)")
+        Log.session.notice("Run \(String(describing: mode), privacy: .public) session: relocalising \(relocalising), \(markers.count) markers, LiDAR \(self.hasLiDAR)")
+        #if FIS_FILM && targetEnvironment(simulator)
+        if let film {
+            isTrackingNormal = false
+            trackingHint = String(localized: "Starting up… move the device gently.")
+            mappingStatus = .notAvailable
+            film.start(markers: markers, scan: scan)
+            return
+        }
+        #endif
         arView.session.run(c, options: [.resetTracking, .removeExistingAnchors])
     }
 
     /// Adds or changes marker images without resetting tracking, so placed
     /// content stays where it is.
-    public func updateDetectionImages(_ images: Set<ARReferenceImage>) {
+    public func updateDetectionImages(_ markers: [MarkerImage]) {
+        #if FIS_FILM && targetEnvironment(simulator)
+        if let film { film.setMarkers(markers); return }
+        #endif
+        let images = Set(markers.map(\.referenceImage))
         guard let current = arView.session.configuration else { return }
         Log.session.info("Detection images now \(images.count)")
         if let c = current as? ARWorldTrackingConfiguration {
@@ -145,6 +170,9 @@ public final class ARSceneController: NSObject {
 
     public func pause() {
         Log.session.info("Pause session")
+        #if FIS_FILM && targetEnvironment(simulator)
+        film?.stop()
+        #endif
         arView.session.pause()
         mode = .idle
     }
@@ -165,7 +193,23 @@ public final class ARSceneController: NSObject {
 
     /// The world transform of the surface under a screen point (PRD A6).
     public func surfaceTransform(at point: CGPoint) -> simd_float4x4? {
-        arView.raycast(from: point, allowing: .estimatedPlane, alignment: .any).first?.worldTransform
+        #if FIS_FILM && targetEnvironment(simulator)
+        if let film { return film.surface(at: point, in: arView) }
+        #endif
+        return arView.raycast(from: point, allowing: .estimatedPlane, alignment: .any).first?.worldTransform
+    }
+
+    /// Height of the surface below a world point, for "Drop onto surface": a
+    /// detected plane, else the nearest scene geometry that isn't an element.
+    public func surfaceHeight(below p: SIMD3<Float>) -> Float? {
+        #if FIS_FILM && targetEnvironment(simulator)
+        if let film { return film.surfaceHeight(below: p) }
+        #endif
+        let below = arView.session.raycast(ARRaycastQuery(origin: p + [0, 0.5, 0], direction: [0, -1, 0],
+                                                          allowing: .estimatedPlane, alignment: .horizontal))
+        if let y = below.first?.worldTransform.columns.3.y { return y }
+        return arView.scene.raycast(origin: p + [0, 0.5, 0], direction: [0, -1, 0], length: 5, query: .nearest)
+            .first { $0.entity.components[ElementTag.self] == nil }?.position.y
     }
 
     /// The surface under the centre of the screen: where new elements land.
@@ -173,7 +217,12 @@ public final class ARSceneController: NSObject {
         surfaceTransform(at: CGPoint(x: arView.bounds.midX, y: arView.bounds.midY))
     }
 
-    public var cameraTransform: simd_float4x4? { arView.session.currentFrame?.camera.transform }
+    public var cameraTransform: simd_float4x4? {
+        #if FIS_FILM && targetEnvironment(simulator)
+        if let film { return film.cameraTransform }
+        #endif
+        return arView.session.currentFrame?.camera.transform
+    }
 
     /// Places an element's container under a world-space anchor.
     public func place(_ container: ModelEntity, elementId: String, world: simd_float4x4, local: FisCore.Transform) {
@@ -185,11 +234,11 @@ public final class ARSceneController: NSObject {
         placed[elementId] = anchor
     }
 
-    /// Places an element relative to a detected ARAnchor (image, geo, or one
-    /// restored from a world map), applying the manifest's local transform.
-    public func place(_ container: ModelEntity, elementId: String, on arAnchor: ARAnchor, local: FisCore.Transform) {
+    /// Places an element relative to a session anchor (marker, geo, or one
+    /// restored from a scan), applying the manifest's local transform.
+    public func place(_ container: ModelEntity, elementId: String, on sessionAnchor: SessionAnchor, local: FisCore.Transform) {
         remove(elementId: elementId)
-        let anchor = AnchorEntity(anchor: arAnchor)
+        let anchor = sessionAnchor.arAnchor.map { AnchorEntity(anchor: $0) } ?? AnchorEntity(world: sessionAnchor.transform)
         container.transform = RealityKit.Transform(local)
         anchor.addChild(container)
         arView.scene.addAnchor(anchor)
@@ -230,9 +279,14 @@ public final class ARSceneController: NSObject {
     // MARK: World maps
 
     /// Adds named anchors at the given world transforms and captures the
-    /// world map containing them (PRD L1). The anchors travel in the map;
-    /// on relocalisation ARKit restores them by name.
-    public func captureWorldMap(anchors: [(id: String, world: simd_float4x4)]) async throws -> ARWorldMap {
+    /// scan containing them (PRD L1). The anchors travel in the scan; on
+    /// relocalisation they are restored by name.
+    public func captureScan(anchors: [(id: String, world: simd_float4x4)]) async throws -> SavedScan {
+        #if FIS_FILM && targetEnvironment(simulator)
+        if film != nil {
+            return SavedScan(content: .film(Dictionary(anchors.map { (Self.anchorPrefix + $0.id, $0.world) }) { a, _ in a }))
+        }
+        #endif
         let session = arView.session
         for existing in session.currentFrame?.anchors ?? [] where Self.anchorId(fromName: existing.name) != nil {
             session.remove(anchor: existing)
@@ -243,7 +297,7 @@ public final class ARSceneController: NSObject {
         do {
             let map = try await session.currentWorldMap()
             Log.anchors.notice("Captured world map: \(anchors.count) element anchors, \(map.anchors.count) anchors in all")
-            return map
+            return SavedScan(content: .worldMap(map))
         } catch {
             Log.anchors.error("World map capture failed: \(error, privacy: .public)")
             throw error
@@ -290,6 +344,34 @@ public final class ARSceneController: NSObject {
     }
 }
 
+extension ARSceneController {
+    private func trackingBecameNormal() {
+        isTrackingNormal = true
+        trackingHint = nil
+        if expectingRelocalisation {
+            expectingRelocalisation = false
+            isRelocalising = false
+            Log.session.notice("Relocalised against the world map")
+            onRelocalised?()
+        }
+    }
+
+    #if FIS_FILM && targetEnvironment(simulator)
+    /// Film mode's stand-ins for ARKit's delegate calls (ADR-004).
+    private func apply(_ event: FilmStage.Event) {
+        switch event {
+        case .trackingNormal:
+            hasDetectedPlane = true
+            trackingBecameNormal()
+        case .mapping(let status):
+            mappingStatus = status
+        case .anchor(let a):
+            onAnchor?(a)
+        }
+    }
+    #endif
+}
+
 extension ARSceneController: ARSessionDelegate {
     nonisolated public func session(_ session: ARSession, didAdd anchors: [ARAnchor]) {
         MainActor.assumeIsolated {
@@ -305,7 +387,7 @@ extension ARSceneController: ARSessionDelegate {
                 } else if let name = a.name, Self.anchorId(fromName: name) != nil {
                     Log.anchors.info("Anchor restored from world map: \(name, privacy: .public)")
                 }
-                onAnchor?(a)
+                if let s = SessionAnchor(a) { onAnchor?(s) }
             }
         }
     }
@@ -317,7 +399,7 @@ extension ARSceneController: ARSessionDelegate {
                 if let image = a as? ARImageAnchor, markerTracked.updateValue(image.isTracked, forKey: image.identifier) != image.isTracked {
                     Log.anchors.info("Marker \(image.referenceImage.name ?? "?", privacy: .public) \(image.isTracked ? "tracked" : "lost", privacy: .public)")
                 }
-                onAnchor?(a)
+                if let s = SessionAnchor(a) { onAnchor?(s) }
             }
         }
     }
@@ -328,14 +410,7 @@ extension ARSceneController: ARSessionDelegate {
             Log.session.info("Tracking \(String(describing: state), privacy: .public)")
             switch state {
             case .normal:
-                isTrackingNormal = true
-                trackingHint = nil
-                if expectingRelocalisation {
-                    expectingRelocalisation = false
-                    isRelocalising = false
-                    Log.session.notice("Relocalised against the world map")
-                    onRelocalised?()
-                }
+                trackingBecameNormal()
             case .limited(let reason):
                 isTrackingNormal = false
                 switch reason {

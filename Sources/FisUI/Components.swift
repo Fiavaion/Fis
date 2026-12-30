@@ -175,16 +175,13 @@ func minuteOfDay(_ date: Date = Date()) -> Int {
     return (c.hour ?? 0) * 60 + (c.minute ?? 0)
 }
 
-/// Loads detection images for every image anchor in an experience.
+/// The printed markers of every image anchor in an experience.
 @MainActor
-func referenceImages(for x: Experience, in bundle: ExperienceBundle) -> Set<ARReferenceImage> {
-    var out = Set<ARReferenceImage>()
-    for a in x.elements.flatMap(\.anchors) where a.tier == .image {
+func markerImages(for x: Experience, in bundle: ExperienceBundle) -> [MarkerImage] {
+    x.elements.flatMap(\.anchors).filter { $0.tier == .image }.compactMap { a in
         guard let path = a.imageFile, let url = try? bundle.url(for: path),
-              let image = UIImage(contentsOfFile: url.path),
-              let ref = MarkerRenderer.referenceImage(for: a, image: image) else { continue }
-        out.insert(ref)
+              let image = UIImage(contentsOfFile: url.path) else { return nil }
+        return MarkerImage(anchor: a, image: image)
     }
-    return out
 }
 #endif

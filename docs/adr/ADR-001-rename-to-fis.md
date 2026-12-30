@@ -1,7 +1,7 @@
 # ADR-001: Rename the app from Cuardach to Fís
 
 **Date:** 2026-12-04
-**Status:** Accepted (recorded after implementation, in 96a43a5)
+**Status:** Accepted (recorded after implementation, in 96a43a5); bundle ID and UTI replaced by ADR-003
 **Deciders:** project owner
 
 ## Context

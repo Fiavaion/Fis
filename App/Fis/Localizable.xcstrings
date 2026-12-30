@@ -111,6 +111,16 @@
         }
       }
     },
+    "A copy goes into My experiences for you to change. Print its markers from Share and export." : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Téann cóip isteach i Mo chuid eispéireas le go n-athróidh tú í. Priontáil a marcóirí ó Comhroinn agus easpórtáil."
+          }
+        }
+      }
+    },
     "A short line of text that floats in space and turns to face the viewer." : {
       "localizations" : {
         "ga" : {
@@ -197,6 +207,16 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Faoi"
+          }
+        }
+      }
+    },
+    "About %@ across" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Thart ar %@ trasna"
           }
         }
       }
@@ -461,6 +481,16 @@
         }
       }
     },
+    "Animated" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Beoite"
+          }
+        }
+      }
+    },
     "Animation" : {
       "localizations" : {
         "ga" : {
@@ -527,6 +557,16 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Neasach"
+          }
+        }
+      }
+    },
+    "Art and sculpture" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ealaín agus dealbhóireacht"
           }
         }
       }
@@ -807,6 +847,26 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Nótaí léirmheasa"
+          }
+        }
+      }
+    },
+    "For treasure hunts" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Le haghaidh tóraíochtaí taisce"
+          }
+        }
+      }
+    },
+    "Free to use and share. Each model keeps its maker's credit, which you can see in Label, credit and variants." : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Saor le húsáid agus le comhroinnt. Coinníonn gach samhail admháil a déantóra, atá le feiceáil in Lipéad, admháil agus leaganacha."
           }
         }
       }
@@ -2461,6 +2521,16 @@
         }
       }
     },
+    "Products at real size" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Táirgí ar a bhfíormhéid"
+          }
+        }
+      }
+    },
     "Project ideas for Fine Art Media, Product Design and Communication Design." : {
       "localizations" : {
         "ga" : {
@@ -3131,6 +3201,16 @@
         }
       }
     },
+    "Start from a template" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tosaigh ó theimpléad"
+          }
+        }
+      }
+    },
     "Start hidden" : {
       "localizations" : {
         "ga" : {
@@ -3157,6 +3237,16 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Tosaigh infheicthe"
+          }
+        }
+      }
+    },
+    "Starter models" : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Samhlacha tosaigh"
           }
         }
       }
@@ -3427,6 +3517,16 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Tá scanadh an spáis seo lag"
+          }
+        }
+      }
+    },
+    "The starter models are missing from this copy of the app." : {
+      "localizations" : {
+        "ga" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Níl na samhlacha tosaigh sa chóip seo den aip."
           }
         }
       }

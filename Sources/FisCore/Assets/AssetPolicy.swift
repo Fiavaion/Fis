@@ -76,6 +76,13 @@ public struct AssetMetrics: Sendable, Equatable {
     public init(bytes: Int) { self.bytes = bytes }
 
     /// Turns measurements into the warning list (PRD A2, A14).
+    /// The scale a model starts at when it measures over 20 m across, which
+    /// almost always means it was exported in centimetres; nil otherwise.
+    public var centimetreRescale: Double? {
+        guard let b = boundingSize, max(b.x, b.y, b.z) > 20 else { return nil }
+        return 1 / max(b.x, b.y, b.z)
+    }
+
     public func warnings(format: AssetPolicy.Format) -> [ImportWarning] {
         var w: [ImportWarning] = []
         if !format.supportedInMVP {
