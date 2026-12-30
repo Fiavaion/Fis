@@ -22,7 +22,7 @@ public final class PlayerModel {
     @ObservationIgnored private var runtime: SceneRuntime
     @ObservationIgnored private var engine: BehaviourEngine
     @ObservationIgnored private var resolver: AnchorResolver
-    @ObservationIgnored private var sessionAnchors: [String: ARAnchor] = [:]
+    @ObservationIgnored private var sessionAnchors: [String: SessionAnchor] = [:]
     @ObservationIgnored private var building: Set<String> = []
     @ObservationIgnored private var clock: TimeInterval = 0
     @ObservationIgnored private var sinceObservation: TimeInterval = 0
@@ -106,44 +106,38 @@ public final class PlayerModel {
         currentMode = mode
         sessionAnchors.removeAll()
         awaitingPlane.removeAll()
-        let images = referenceImages(for: experience, in: bundle)
+        let markers = markerImages(for: experience, in: bundle)
         // A new session is a new coordinate space: everything re-resolves.
         let allAnchorIds = Set(experience.elements.flatMap(\.anchors).map(\.id))
         _ = resolver.invalidate(allAnchorIds)
         resolutions = [:]
         switch mode {
         case .geo:
-            ar.runGeo(images: images)
+            ar.runGeo(markers: markers)
             for e in experience.elements {
                 for a in e.anchors where a.tier == .geo {
                     if let c = a.coordinate { ar.addGeoAnchor(id: a.id, coordinate: c, altitude: a.alt) }
                 }
             }
         case .world(let mapFile):
-            let map = mapFile.flatMap { try? WorldMapStore.load($0, in: bundle) }
-            ar.runWorld(map: map, images: images)
+            let map = mapFile.flatMap { WorldMapStore.load($0, in: bundle) }
+            ar.runWorld(map: map, markers: markers)
             if let mapFile, map != nil { handle(resolver.beginRelocalising(mapFile: mapFile, at: clock)) }
         }
     }
 
     // MARK: Anchors (PRD P5, P6)
 
-    private func anchorSeen(_ a: ARAnchor) {
-        let id: String?
-        if let image = a as? ARImageAnchor {
-            guard image.isTracked else { return }
-            id = image.referenceImage.name
-        } else if let geo = a as? ARGeoAnchor {
-            guard geo.isTracked, let geoId = ARSceneController.anchorId(fromName: geo.name) else { return }
-            id = geoId
-        } else if let restored = ARSceneController.anchorId(fromName: a.name) {
-            // Restored from the world map: wait for relocalisation to confirm it.
-            sessionAnchors[restored] = a
-            return
-        } else {
+    private func anchorSeen(_ a: SessionAnchor) {
+        let id = a.anchorId
+        switch a.kind {
+        case .marker, .geo:
+            guard a.isTracked else { return }
+        case .restored:
+            // Restored from the scan: wait for relocalisation to confirm it.
+            sessionAnchors[id] = a
             return
         }
-        guard let id else { return }
         let isNew = sessionAnchors[id] == nil
         sessionAnchors[id] = a
         if isNew { handle(resolver.anchorResolved(id)) }
@@ -160,14 +154,14 @@ public final class PlayerModel {
             Log.anchors.info("Resolver: \(String(describing: e), privacy: .public)")
             switch e {
             case .place(let elementId, let anchorId, let tier):
-                guard let element = experience.element(id: elementId), let arAnchor = sessionAnchors[anchorId] else { continue }
+                guard let element = experience.element(id: elementId), let sessionAnchor = sessionAnchors[anchorId] else { continue }
                 var local = element.transform
                 if tier == .image, let rel = element.anchors.first(where: { $0.id == anchorId })?.transform {
                     local = rel
                     local.scale = element.transform.scale
                 }
                 awaitingPlane.remove(elementId)
-                place(element) { c in self.ar.place(c, elementId: elementId, on: arAnchor, local: local) }
+                place(element) { c in self.ar.place(c, elementId: elementId, on: sessionAnchor, local: local) }
                 resolutions[elementId] = resolver.resolution(of: elementId)
             case .placeOnNearestPlane(let elementId):
                 // The resolver says this once. If no surface is in view yet, keep trying.

@@ -52,8 +52,6 @@ public final class AuthorModel {
     @ObservationIgnored private var gestureBefore: Experience?
     @ObservationIgnored private var relays: [String: GestureRelay] = [:]
     @ObservationIgnored private var building: Set<String> = []
-    @ObservationIgnored private var detectedMarkers: [String: ARImageAnchor] = [:]
-    @ObservationIgnored private var restoredAnchors: [String: ARAnchor] = [:]
     /// Where removed elements hung, so undoing a delete puts them back.
     @ObservationIgnored private var lastAnchorWorld: [String: simd_float4x4] = [:]
     @ObservationIgnored private var previewEngine: BehaviourEngine?
@@ -88,9 +86,9 @@ public final class AuthorModel {
         ar.onAnchor = { [weak self] a in self?.anchorAppeared(a) }
         ar.onRelocalised = { [weak self] in self?.toast = String(localized: "Recognised this place. Your elements are back.") }
         ar.onUpdate = { [weak self] dt in self?.frame(dt) }
-        let map = bundle.fileExists(currentMapFile) ? try? WorldMapStore.load(currentMapFile, in: bundle) : nil
+        let map = WorldMapStore.load(currentMapFile, in: bundle)
         Log.session.notice("Author mode: \(self.experience.elements.count) elements, saved map \(map != nil ? "loaded" : "none", privacy: .public)")
-        ar.runAuthoring(initialMap: map, images: referenceImages(for: experience, in: bundle))
+        ar.runAuthoring(initialMap: map, markers: markerImages(for: experience, in: bundle))
         if map != nil {
             toast = String(localized: "Look around the space you scanned last time to bring your elements back.")
         }
@@ -342,11 +340,7 @@ public final class AuthorModel {
     func snapToSurface() {
         guard let id = selection, let c = runtime.container(id) else { return }
         let p = c.position(relativeTo: nil)
-        let results = ar.arView.scene.raycast(origin: p + [0, 0.5, 0], direction: [0, -1, 0], length: 5, query: .nearest)
-            .filter { $0.entity.components[ElementTag.self] == nil }
-        let below = ar.arView.session.raycast(ARRaycastQuery(origin: p + [0, 0.5, 0], direction: [0, -1, 0],
-                                                             allowing: .estimatedPlane, alignment: .horizontal))
-        guard let y = below.first?.worldTransform.columns.3.y ?? results.first?.position.y else {
+        guard let y = ar.surfaceHeight(below: p) else {
             toast = String(localized: "No surface found below.")
             return
         }
@@ -437,7 +431,7 @@ public final class AuthorModel {
         guard await saveBeforeLeavingScan() else { return }
         currentMapFile = "maps/scan-\(Int(Date().timeIntervalSince1970)).arworldmap"
         Log.session.notice("Author mode: new scan \(self.currentMapFile, privacy: .public)")
-        ar.runAuthoring(initialMap: nil, images: referenceImages(for: experience, in: bundle))
+        ar.runAuthoring(initialMap: nil, markers: markerImages(for: experience, in: bundle))
         toast = String(localized: "New scan started. Elements you place now belong to this space.")
     }
 
@@ -445,8 +439,8 @@ public final class AuthorModel {
     func switchScan(to file: String) async {
         guard file != currentMapFile, await saveBeforeLeavingScan() else { return }
         currentMapFile = file
-        let map = bundle.fileExists(file) ? try? WorldMapStore.load(file, in: bundle) : nil
-        ar.runAuthoring(initialMap: map, images: referenceImages(for: experience, in: bundle))
+        let map = WorldMapStore.load(file, in: bundle)
+        ar.runAuthoring(initialMap: map, markers: markerImages(for: experience, in: bundle))
         toast = map != nil
             ? String(localized: "Look around the space you scanned to bring its elements back.")
             : String(localized: "That scan has no saved map yet.")
@@ -487,8 +481,8 @@ public final class AuthorModel {
         }
         do {
             if !mapAnchors.isEmpty {
-                let map = try await ar.captureWorldMap(anchors: mapAnchors)
-                try bundle.write(try WorldMapStore.data(for: map), to: currentMapFile)
+                let scan = try await ar.captureScan(anchors: mapAnchors)
+                try bundle.write(try WorldMapStore.data(for: scan), to: currentMapFile)
                 Log.anchors.notice("Saved world map \(self.currentMapFile, privacy: .public), mapping \(status, privacy: .public)")
                 if ar.mappingStatus == .limited {
                     toast = String(localized: "Saved, but the scan is weak. Walk slowly around the area and save again.")
@@ -547,7 +541,7 @@ public final class AuthorModel {
         if await ARSceneController.geoAvailable(at: here) {
             await save()
             pin = .geoSession(elementId: id)
-            ar.runGeo(images: [])
+            ar.runGeo(markers: [])
             toast = String(localized: "Apple Location Anchors work here. Look at nearby buildings until it says Localised, then aim at the spot and tap Pin here.")
         } else {
             let radius = max(15, (location.horizontalAccuracyM ?? 10) * 1.5)
@@ -584,8 +578,8 @@ public final class AuthorModel {
     func endGeoSession() {
         pin = .idle
         try? bundle.save()
-        let map = bundle.fileExists(currentMapFile) ? try? WorldMapStore.load(currentMapFile, in: bundle) : nil
-        ar.runAuthoring(initialMap: map, images: referenceImages(for: experience, in: bundle))
+        let map = WorldMapStore.load(currentMapFile, in: bundle)
+        ar.runAuthoring(initialMap: map, markers: markerImages(for: experience, in: bundle))
     }
 
     /// Generates a printable marker for the selected element (PRD L4). It
@@ -605,18 +599,19 @@ public final class AuthorModel {
             a.transform = nil  // linked on first sighting
             el.anchors.append(a)
         }
-        ar.updateDetectionImages(referenceImages(for: experience, in: bundle))
+        ar.updateDetectionImages(markerImages(for: experience, in: bundle))
         toast = String(localized: "Marker added. Print it from Share → Marker sheets, fix it near “\(e.name)”, then point the camera at it to link them.")
     }
 
-    private func anchorAppeared(_ a: ARAnchor) {
-        if let image = a as? ARImageAnchor, let anchorId = image.referenceImage.name {
-            detectedMarkers[anchorId] = image
-            guard image.isTracked, let element = experience.elements.first(where: { $0.anchors.contains { $0.id == anchorId } }) else { return }
+    private func anchorAppeared(_ a: SessionAnchor) {
+        let anchorId = a.anchorId
+        switch a.kind {
+        case .marker:
+            guard a.isTracked, let element = experience.elements.first(where: { $0.anchors.contains { $0.id == anchorId } }) else { return }
             let anchor = element.anchors.first { $0.id == anchorId }!
             if anchor.transform == nil, let world = ar.worldTransform(of: element.id) {
                 // Link: store the element's pose relative to the marker.
-                let relative = image.transform.inverse * world.withoutScale
+                let relative = a.transform.inverse * world.withoutScale
                 editElement(element.id, String(localized: "Link marker")) { el in
                     guard let i = el.anchors.firstIndex(where: { $0.id == anchorId }) else { return }
                     el.anchors[i].transform = FisCore.Transform(RealityKit.Transform(matrix: relative))
@@ -625,15 +620,16 @@ public final class AuthorModel {
             } else if !ar.isPlaced(element.id), let rel = anchor.transform {
                 var local = rel
                 local.scale = element.transform.scale
-                Task { await buildAndPlace(element.id) { c in self.ar.place(c, elementId: element.id, on: image, local: local) } }
+                Task { await buildAndPlace(element.id) { c in self.ar.place(c, elementId: element.id, on: a, local: local) } }
             }
-            return
+        case .restored:
+            guard let element = experience.elements.first(where: { $0.anchors.contains { $0.id == anchorId && $0.tier == .worldmap } }),
+                  !ar.isPlaced(element.id) else { return }
+            Task { await buildAndPlace(element.id) { c in self.ar.place(c, elementId: element.id, on: a, local: element.transform) } }
+        case .geo:
+            // Geo pins are made here but only resolved in player mode.
+            break
         }
-        guard let anchorId = ARSceneController.anchorId(fromName: a.name) else { return }
-        restoredAnchors[anchorId] = a
-        guard let element = experience.elements.first(where: { $0.anchors.contains { $0.id == anchorId && $0.tier == .worldmap } }),
-              !ar.isPlaced(element.id) else { return }
-        Task { await buildAndPlace(element.id) { c in self.ar.place(c, elementId: element.id, on: a, local: element.transform) } }
     }
 
     // MARK: Preview as player (PRD A16, A10 simulate)

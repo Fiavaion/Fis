@@ -31,23 +31,35 @@ public enum GLTFLoading {
     }
 }
 
-/// Saves and loads ARWorldMaps inside a bundle (PRD L1, L8).
+/// Saves and loads scans of spaces inside a bundle (PRD L1, L8).
 public enum WorldMapStore {
-    public static func data(for map: ARWorldMap) throws -> Data {
-        try NSKeyedArchiver.archivedData(withRootObject: map, requiringSecureCoding: true)
+    public static func data(for scan: SavedScan) throws -> Data {
+        switch scan.content {
+        case .worldMap(let map):
+            return try NSKeyedArchiver.archivedData(withRootObject: map, requiringSecureCoding: true)
+        #if FIS_FILM && targetEnvironment(simulator)
+        case .film(let anchors):
+            return try FilmScanFile(anchors: anchors).data()
+        #endif
+        }
     }
 
-    public static func load(_ relativePath: String, in bundle: ExperienceBundle) throws -> ARWorldMap {
+    /// The scan at a bundle path, or nil if there is none or it can't be read.
+    public static func load(_ relativePath: String, in bundle: ExperienceBundle) -> SavedScan? {
+        guard bundle.fileExists(relativePath) else { return nil }
         do {
             let data = try Data(contentsOf: bundle.url(for: relativePath))
+            #if FIS_FILM && targetEnvironment(simulator)
+            if let film = FilmScanFile(data) { return SavedScan(content: .film(film.transforms)) }
+            #endif
             guard let map = try NSKeyedUnarchiver.unarchivedObject(ofClass: ARWorldMap.self, from: data) else {
                 throw CocoaError(.fileReadCorruptFile)
             }
             Log.anchors.notice("Loaded world map \(relativePath, privacy: .public): \(map.anchors.count) anchors, \(data.count) bytes")
-            return map
+            return SavedScan(content: .worldMap(map))
         } catch {
             Log.anchors.error("World map \(relativePath, privacy: .public) couldn't be loaded: \((error as NSError).domain, privacy: .public) \((error as NSError).code) \(error, privacy: .private)")
-            throw error
+            return nil
         }
     }
 
